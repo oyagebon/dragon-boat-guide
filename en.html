@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dragon boat sprint guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F3; --surface:#FFFFFF; --ink:#14232A; --muted:#4F6168; --line:#CFDCDA;
+  --river:#0F3D4C; --water:#D8E8E8; --lacquer:#B23A2E; --gold:#A87A16; --hull:#E9DFC9;
+  --on-river:#F2F5F3;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1E25; --surface:#12303A; --ink:#E7EFEE; --muted:#A3B8BB; --line:#24505C;
+    --river:#09171C; --water:#173F4B; --lacquer:#E0644F; --gold:#E3B655; --hull:#3A4A48;
+    --on-river:#E7EFEE; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1E25; --surface:#12303A; --ink:#E7EFEE; --muted:#A3B8BB; --line:#24505C;
+  --river:#09171C; --water:#173F4B; --lacquer:#E0644F; --gold:#E3B655; --hull:#3A4A48;
+  --on-river:#E7EFEE; color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--river)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);font-weight:700}
+h2{font-size:clamp(1.7rem,5.5vw,2.4rem);font-weight:700;margin-bottom:.4rem}
+h3{font-size:1.35rem;font-weight:600;margin-bottom:.25rem}
+p{margin:.4rem 0 .9rem}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--river);color:var(--on-river)}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 20px 4px;max-width:860px;margin:0 auto}
+.brand strong{font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;letter-spacing:.01em}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 14px 10px;max-width:860px;margin:0 auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:500;font-size:.95rem;color:var(--on-river);opacity:.75}
+nav.tabs a[aria-current="page"]{background:var(--on-river);color:var(--river);opacity:1}
+nav.tabs a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+section.view{display:none;padding:28px 0 56px}
+section.view.on{display:block}
+.lede{font-size:1.12rem;color:var(--muted);max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.sim{border-left:5px solid var(--lacquer)}
+.controls{display:grid;gap:14px;margin:12px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.ctl output{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;color:var(--lacquer)}
+input[type=range]{width:100%;accent-color:var(--lacquer);height:28px}
+.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.ro{border-top:2px solid var(--line);padding-top:6px}
+.ro b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:1.7rem;line-height:1.1}
+.ro span{font-size:.88rem;color:var(--muted)}
+svg{display:block;width:100%;height:auto}
+.note{font-size:.9rem;color:var(--muted)}
+.ladder{list-style:none;padding:0;margin:18px 0;counter-reset:l}
+.ladder li{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ladder li::before{counter-increment:l;content:counter(l);font-family:"Barlow Condensed",sans-serif;font-size:2.2rem;font-weight:700;color:var(--lacquer);line-height:1}
+.ladder p{margin:.2rem 0 0}
+.steps{display:grid;gap:12px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:.95rem}
+.step dt{font-weight:600;color:var(--muted)}
+.step dd{margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:6px 0 10px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:8px 16px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{background:var(--river);color:var(--on-river)}
+.zones{display:grid;gap:12px}
+.zone{border-left:5px solid var(--gold);padding:6px 0 6px 14px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{width:22px;height:22px;margin-top:2px;accent-color:var(--lacquer);flex:0 0 auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:1.05rem}
+.playbtn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px}
+.hero{background:var(--river);color:var(--on-river);padding:22px 0 26px;margin-top:-28px;margin-bottom:22px}
+.hero .lede{color:var(--on-river);opacity:.85}
+.hero svg .hull{fill:var(--hull)}
+.water{fill:var(--water)}
+.hullc{fill:var(--hull);stroke:var(--muted);stroke-width:1}
+.pdl{fill:var(--ink)}
+.blade-in{stroke:var(--lacquer);stroke-width:3;stroke-linecap:round}
+.blade-out{stroke:var(--muted);stroke-width:2;stroke-linecap:round;opacity:.55}
+.drum{fill:var(--gold)}
+.axis{stroke:var(--muted);stroke-width:1}
+.grid{stroke:var(--line);stroke-width:1}
+.curve{fill:none;stroke:var(--lacquer);stroke-width:3}
+.ref{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4}
+.lbl{fill:var(--muted);font-size:11px;font-family:"Barlow",sans-serif}
+.lblb{fill:var(--ink);font-size:12px;font-weight:600;font-family:"Barlow",sans-serif}
+.dot{fill:var(--lacquer)}
+.waterline{stroke:var(--river);stroke-width:2}
+.shaft{stroke:#A0642A;stroke-width:4;stroke-linecap:round}
+.bladepoly{fill:var(--lacquer)}
+.arrowF{stroke:var(--ink);stroke-width:3;marker-end:url(#ah)}
+.arrowV{stroke:var(--gold);stroke-width:3;marker-end:url(#ah2)}
+.subtabs{max-width:860px;margin:0 auto;padding:0 14px 10px;display:flex;flex-direction:column;gap:4px}
+.subtabs[hidden]{display:none}
+.sublabel{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;opacity:.7;padding:0 6px}
+.subnav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;text-decoration:none;padding:5px 11px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--on-river);opacity:.8;border:1px solid color-mix(in srgb, var(--on-river) 30%, transparent)}
+.subnav a[aria-current="page"]{background:var(--on-river);color:var(--river);opacity:1}
+.layer{font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;color:var(--lacquer);font-weight:600;margin:0 0 4px}
+.laylink{text-decoration:none;color:inherit}
+.laylink:hover{color:var(--lacquer)}
+.phasebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0}
+.phasebar button{font:inherit;font-size:.82rem;font-weight:600;line-height:1.2;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 2px;min-height:44px;cursor:pointer}
+.phasebar button[aria-pressed="true"]{background:var(--river);color:var(--on-river);border-color:var(--river)}
+.spcap{min-height:3.2em;margin:6px 0 10px}
+.step.active{border-color:var(--lacquer);box-shadow:inset 4px 0 0 var(--lacquer)}
+
+/* keep each simulation's main picture in view while you scroll to its controls */
+.stickyviz{position:sticky;top:var(--hdr,120px);z-index:3;background:var(--surface);box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+.stickyviz > svg{display:block}
+.stickyviz.two > svg{max-height:26vh;width:100%}
+.stickyviz.two > svg + svg{margin-top:4px}
+.stickyviz .vizbtns{display:flex;gap:8px;margin:6px 0 8px}
+.stickyviz .vizbtns .playbtn{margin:0}
+.stickyviz.max{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));box-shadow:none}
+.stickyviz.max > svg{width:100%;height:auto;max-width:100%;max-height:calc(100vh - 90px)}
+body.vizopen{overflow:hidden}
+body.vizopen .freezebar{z-index:60}
+
+/* landscape phones and wide screens: picture on the left, controls on the right */
+@media (orientation: landscape) and (min-width: 640px), (min-width: 960px){
+  .panel.sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:18px;align-items:start}
+  .panel.sim > *{grid-column:2}
+  .panel.sim > .stickyviz{grid-column:1;grid-row:1 / span 40;align-self:start}
+  .panel.sim > .stickyviz > svg{max-height:calc(100vh - var(--hdr,120px) - 76px)}
+  .panel.sim > .stickyviz.two > svg{max-height:calc((100vh - var(--hdr,120px) - 84px) / 2)}
+}
+@media (orientation: landscape) and (max-height: 560px){
+  .wrap{max-width:none}
+  .brand{display:none}
+  .sublabel{display:none}
+  nav.tabs{padding-top:6px;padding-bottom:4px}
+  .subtabs{padding-bottom:6px}
+  section.view{padding-top:14px}
+  h2{font-size:1.6rem}
+  .lede{font-size:1rem}
+  .panel{padding:12px}
+  .ctl label{font-size:.85rem}
+  .controls{gap:8px}
+}
+main{padding-bottom:72px}
+.panel.sim > .stickyviz.max,.stickyviz.max{align-self:stretch;justify-self:stretch;grid-row:auto}
+.panel.sim > .stickyviz.max > svg,.stickyviz.max > svg{max-height:calc(100vh - 90px);width:100%}
+.freezebar{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:6px;align-items:center;background:color-mix(in srgb, var(--river) 92%, transparent);padding:6px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.freezebar button{font:inherit;font-size:.85rem;font-weight:600;border:0;border-radius:999px;padding:8px 12px;min-height:38px;background:var(--on-river);color:var(--river);cursor:pointer}
+.freezebar span{color:var(--on-river);font-size:.8rem;padding:0 4px}
+.freezebar span:empty{display:none}
+.slowtoggle{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:600;cursor:pointer}
+.slowtoggle input{width:20px;height:20px;accent-color:var(--lacquer)}
+.howto{background:var(--bg);border-radius:10px;padding:10px 14px;font-size:.92rem}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.howto li{margin:0 0 6px}
+.idealbtn{font:inherit;font-weight:600;border:1px solid var(--river);background:var(--river);color:var(--on-river);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;margin:4px 0 10px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px;margin:0 0 12px}
+.pick button{font:inherit;font-size:.9rem;line-height:1.25;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 6px;min-height:44px;cursor:pointer}
+.pick button[aria-pressed="true"]{background:var(--river);color:var(--on-river);border-color:var(--river)}
+.profrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.profrow select,.profrow input{font:inherit;flex:1 1 150px;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.err{color:var(--lacquer);font-size:.9rem;margin:0;min-height:0}
+.ctl .note{display:block;margin-top:-2px}
+.fullsel{font:inherit;width:100%;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><strong>Dragon boat sprint guide</strong></div>
+  <nav class="tabs" aria-label="Layers">
+    <a href="#overview" data-group="overview">Overview</a>
+    <a href="#physics" data-group="stroke">1 Stroke</a>
+    <a href="#sync" data-group="crew">2 Crew timing</a>
+    <a href="#race" data-group="race">3 Race plan</a>
+    <a href="#evidence" data-group="evidence">Evidence</a>
+  </nav>
+  <div class="subtabs" id="subtabs" hidden>
+    <span class="sublabel" id="subLabel"></span>
+    <nav class="subnav" id="subLinks" aria-label="Topics in this layer"></nav>
+  </div>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section class="view" id="v-overview" data-view="overview">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Twenty paddlers, one stroke</h1>
+      <p class="lede">A sprint is won by a crew that puts every blade in the water together, with full power, from the first stroke to the line. This guide breaks that down into parts each of us can own and train.</p>
+      <svg id="heroBoat" viewBox="0 0 360 120" role="img" aria-label="Top-down view of a dragon boat crew paddling in time"></svg>
+      <button class="playbtn" id="heroPlay" type="button" style="margin-top:8px;color:var(--ink)">Pause</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <h2>Three layers of a fast crew</h2>
+    <p>This is our framework: we work through it layer by layer, and the tabs above follow the same three layers. Each layer depends on the one before it. Race tactics only work when every paddler’s stroke is sound and the crew moves as one.</p>
+    <ol class="ladder">
+      <li><div><h3><a class="laylink" href="#physics">Stroke →</a></h3><p>Each paddler’s own technique: set-up, catch, drive, exit and recovery. A clean stroke turns effort into boat speed.</p></div></li>
+      <li><div><h3><a class="laylink" href="#sync">Crew timing →</a></h3><p>Every blade enters and leaves the water together, the boat stays level, and the rhythm lets the boat run between strokes.</p></div></li>
+      <li><div><h3><a class="laylink" href="#race">Race plan →</a></h3><p>A rehearsed start, a clean transition, a strong body of the race and a committed finish, with planned changes of pace.</p></div></li>
+    </ol>
+    <div class="panel">
+      <h3>What decides a race</h3>
+      <p>Four moments decide most results: the start, the transition into race pace, holding technique and pace through the body of the race, and the finish. In shorter races there is little time to recover a mistake; in longer ones, pacing matters more.</p>
+      <p class="note">Use the tabs above to work through each part. The simulations use simplified physics to show the principle, not exact numbers for our boat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHYSICS -->
+<section class="view" id="v-physics" data-view="physics">
+  <div class="wrap">
+    <h2>Why technique beats extra effort</h2>
+    <p class="lede">Water resistance grows quickly with speed. Understanding this explains why clean, efficient strokes matter more than pulling harder.</p>
+
+    <div class="panel sim">
+      <h3>Speed costs power</h3>
+      <p>Drag on the hull rises with the square of boat speed, so the power needed rises with its cube. Move the slider to see how much more power the crew needs for a faster boat.</p>
+      <div class="controls">
+        <div class="ctl"><label for="spd">Boat speed change <output id="spdOut">+5%</output></label>
+        <input type="range" id="spd" min="-10" max="15" step="1" value="5"></div>
+      </div>
+      <svg id="powerChart" viewBox="0 0 340 200" role="img" aria-label="Chart of power needed against boat speed"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="pwrOut">+16%</b><span>more crew power needed</span></div>
+      </div>
+      <p class="note">Put the other way: if 10% of our effort is wasted through poor technique, the boat is about 3.5% slower. Removing waste is free speed.</p>
+    </div>
+
+    <div class="panel sim">
+      <h3>Blade angle</h3>
+      <p>Only the part of your pull that points backwards along the boat moves it forward. The rest pushes water up or down. Move the slider to tilt the shaft.</p>
+      <div class="controls">
+        <div class="ctl"><label for="ang">Shaft angle from vertical <output id="angOut">20°</output></label>
+        <input type="range" id="ang" min="-45" max="45" step="1" value="20"></div>
+      </div>
+      <svg id="bladeSvg" viewBox="0 0 340 210" role="img" aria-label="Side view of a paddle in the water at the chosen angle"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="effOut">94%</b><span>of your pull drives the boat forward</span></div>
+      </div>
+      <p id="angMsg">Blade slanting backwards: part of your effort lifts water and pulls the boat down.</p>
+      <p class="note">This is why we bury the blade fully and keep it close to vertical while it is loaded, and why we exit at the hip rather than pulling past it.</p>
+    </div>
+
+    <div class="panel">
+      <h3>The boat runs between strokes</h3>
+      <p>The boat speeds up during the drive and slows during the recovery. A relaxed, controlled recovery lets the boat keep its run. Dropping your weight onto the seat or rushing forward checks the boat and slows it. You can see this speed pattern in the crew timing simulation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STROKE -->
+<section class="view" id="v-stroke" data-view="stroke">
+  <div class="wrap">
+    <h2>Your stroke, in five phases</h2>
+    <p class="lede">Each phase has one job. Learn the cue for each, and know the fault to watch for in yourself.</p>
+    <div class="panel sim">
+      <h3>See each phase</h3>
+      <p class="note" style="margin-top:0">Tap a phase to stop on it, or press Play to watch the whole stroke. The matching card below lights up.</p>
+      <svg id="spSide" viewBox="0 0 360 245" role="img" aria-label="Side view of a paddler moving through the five phases of the stroke"></svg>
+      <div class="phasebar" role="group" aria-label="Stroke phases">
+        <button type="button" data-i="0">1 Set-up</button>
+        <button type="button" data-i="1">2 Catch</button>
+        <button type="button" data-i="2">3 Drive</button>
+        <button type="button" data-i="3">4 Exit</button>
+        <button type="button" data-i="4">5 Recovery</button>
+      </div>
+      <div class="controls"><div class="ctl"><label for="spRate">Stroke rate <output id="spRateO"></output></label><input type="range" id="spRate" min="40" max="100" step="1" value="70"></div><label class="slowtoggle"><input type="checkbox" id="spSlow" checked> Slow motion (4 times slower)</label></div>
+      <p id="spCap" class="spcap"></p>
+      <button class="playbtn" id="spPlay" type="button">Pause</button>
+      <p class="note">Seen from the side with the camera moving with the boat. The paddler is about 170 cm tall (dark) with the paddle in brown, catching at full reach with trunk rotation. Set your own body proportions in the Blade path tab. Slowed down.</p>
+    </div>
+    <div class="steps" id="strokeSteps"></div>
+
+    <div class="panel">
+      <h3>Make the most of your body</h3>
+      <p>Every paddler has a different frame. The goal is the same for all of us: a long, fully loaded stroke that we can repeat at race pace.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>If you are…</th><th>Focus on</th></tr></thead>
+        <tbody>
+          <tr><td>Taller, with a long reach</td><td>A clean, vertical catch. Long levers can over-reach and lose the vertical blade.</td></tr>
+          <tr><td>Shorter</td><td>Hip hinge and trunk rotation to add length. Rotation gives reach without collapsing posture.</td></tr>
+          <tr><td>Strong but new to paddling</td><td>Timing and blade depth before power. Strength only helps once the blade is locked in the water.</td></tr>
+          <tr><td>Experienced but less fit</td><td>Holding your technique as the rate rises. Fitness work protects the stroke you already have.</td></tr>
+          <tr><td>Lighter</td><td>Quick, connected leg drive and a fast catch. Speed of application matters as much as body mass.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLADE PATH -->
+<section class="view" id="v-blade" data-view="blade">
+  <div class="wrap">
+    <h2>Your blade path</h2>
+    <p class="lede">Set your own body proportions to see where your catch should be, and how the shaft angle changes from catch to exit.</p>
+    <div class="panel">
+      <h3>Paddler profile</h3>
+      <div class="profrow">
+        <select id="bpSel" aria-label="Saved profiles"><option value="">New profile</option></select>
+        <input type="text" id="bpName" placeholder="Paddler name" aria-label="Paddler name" maxlength="40">
+      </div>
+      <p class="err" id="bpErr" role="alert"></p>
+      <div class="profrow">
+        <button type="button" class="playbtn" id="bpSave">Save profile</button>
+        <button type="button" class="playbtn" id="bpDel">Delete profile</button>
+      </div>
+      <p class="note" id="bpStatus">Profiles are saved on this device only. A coach can save the whole crew on one phone or laptop.</p>
+    </div>
+    <div class="panel sim">
+      <div class="pick" role="group" aria-label="Examples">
+        <button type="button" data-p="good" aria-pressed="true">Target stroke</button>
+        <button type="button" data-p="reach" aria-pressed="false">Over-reach, top hand back</button>
+        <button type="button" data-p="late" aria-pressed="false">Late exit past the hip</button>
+      </div>
+      <svg id="bpSide" viewBox="0 0 360 245" role="img" aria-label="Side view of a paddler with the blade path"></svg>
+      <h3 style="margin-top:12px">Body proportions</h3>
+      <div class="controls">
+        <div class="ctl"><label for="bpArm">Arm length <output id="bpArmO"></output></label><input type="range" id="bpArm" min="55" max="80" step="1" value="65"></div>
+        <div class="ctl"><label for="bpTor">Torso height, hip to shoulder <output id="bpTorO"></output></label><input type="range" id="bpTor" min="45" max="65" step="1" value="55"></div>
+        <div class="ctl"><label for="bpThi">Hip to knee <output id="bpThiO"></output></label><input type="range" id="bpThi" min="38" max="60" step="1" value="45"></div>
+        <div class="ctl"><label for="bpShi">Knee to foot <output id="bpShiO"></output></label><input type="range" id="bpShi" min="40" max="60" step="1" value="48"></div>
+        <div class="ctl"><label for="bpSw">Shoulder width <output id="bpSwO"></output></label><input type="range" id="bpSw" min="34" max="50" step="1" value="40"></div>
+        <div class="ctl"><label for="bpRot">Trunk rotation at catch <output id="bpRotO"></output></label><input type="range" id="bpRot" min="0" max="60" step="1" value="40"><span class="note">Turning the shoulders moves the paddling-side shoulder forward, adding reach. See the Rotation tab for its effect on blade speed.</span></div>
+      </div>
+      <h3>Stroke</h3>
+      <div class="controls">
+        <div class="ctl"><label for="bpCat">Catch, metres ahead of hip <output id="bpCatO"></output></label><input type="range" id="bpCat" min="20" max="100" step="1" value="60"><span class="note" id="bpCatW"></span></div>
+        <div class="ctl"><label for="bpExt">Exit, metres ahead of hip <output id="bpExtO"></output></label><input type="range" id="bpExt" min="-30" max="30" step="1" value="0"><span class="note" id="bpExtW"></span></div>
+        <div class="ctl"><label for="bpTop">Top hand over, metres ahead of hip <output id="bpTopO"></output></label><input type="range" id="bpTop" min="0" max="100" step="1" value="35"><span class="note" id="bpTopW"></span></div>
+      </div>
+      <div class="controls"><div class="ctl"><label for="bpRate">Stroke rate <output id="bpRateO"></output></label><input type="range" id="bpRate" min="40" max="100" step="1" value="70"></div><label class="slowtoggle"><input type="checkbox" id="bpSlow" checked> Slow motion (4 times slower)</label></div>
+      <svg id="bpChart" viewBox="0 0 360 165" role="img" aria-label="Shaft angle along the stroke"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="bpFw">–</b><span>of effort drives the boat</span></div>
+        <div class="ro"><b id="bpLen">–</b><span>stroke length</span></div>
+        <div class="ro"><b id="bpRch">–</b><span>estimated max reach</span></div>
+        <div class="ro"><b id="bpFt">–</b><span>foot position</span></div>
+      </div>
+      <p id="bpMsg"></p>
+      <button class="playbtn" id="bpPlay" type="button">Pause</button>
+      <p class="note">Blade colour: teal within 15° of vertical, amber 15–30°, red beyond 30°. Model assumptions: seat 42 cm above the foot rest; thigh at up to 15° above horizontal with the foot braced on the floor; maximum reach is a 40° hip hinge plus 80% of arm length plus the forward movement of the paddling-side shoulder from trunk rotation; the top hand is a fixed pivot during the drive. The target stroke follows common coaching guidance, not a measured standard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOLDING WATER -->
+<section class="view" id="v-water" data-view="water">
+  <div class="wrap">
+    <h2>Holding water and slip</h2>
+    <p class="lede">The boat only moves as far as your blade holds. Effort that doesn’t hold water is wasted, like feet spinning in sand.</p>
+    <div class="panel">
+      <h3>Running on sand: the idea in one picture</h3>
+      <p>Think of sprinting on a sandy beach. Drive off as hard as you can and your feet just kick the sand away: you work much harder but hardly go faster. Place each foot firmly and push smoothly, and the sand holds, so you move forward. A blade in water is like a foot in sand. Water never holds perfectly, so a little slip is always there, and past the sweet spot, extra force mostly turns into slipping instead of speed.</p>
+    </div>
+    <div class="panel sim">
+      <h3>See slip happen</h3>
+      <p class="note" style="margin-top:0">The water stays still in this view. A blade that holds water stays on its anchor while the boat moves past. Any movement backwards from the anchor is slip.</p>
+      <div class="controls">
+        <div class="ctl"><label for="hwE">Pulling effort <output id="hwEO"></output></label><input type="range" id="hwE" min="0" max="100" step="1" value="60"><span class="note" id="hwEW"></span></div>
+        <button type="button" class="idealbtn" id="hwIdeal">Show the ideal stroke</button>
+        <p class="note" style="margin:-4px 0 10px">The technique settings (quick catch, angles in range, sideways exit) apply to everyone. The effort level is an example: each paddler’s sweet spot depends on their strength and catch, so find yours on the water with the effort ladder drill.</p>
+        <div class="howto"><b>How to use it</b><ol><li>Watch one stroke at 60%, the sweet spot. The pin marks where the blade gripped; the red bracket shows how far it slips back; the bar shows how much of the stroke moved the boat (green) and how much slipped (red).</li><li>Drag the slider to 100%, all-out. The blade drifts much further from the pin, bubbles appear, and the red part of the bar grows, but the green part hardly grows.</li><li>Drag it down to 20%. The blade barely slips, but the green part shrinks: too little effort moves the boat less.</li></ol></div>
+      </div>
+      <svg id="hwSide" viewBox="0 0 680 280" role="img" aria-label="Blade moving through still water with anchor, ghost blade and slip bracket"></svg>
+      <svg id="hwBar" viewBox="0 0 680 92" role="img" aria-label="Bar splitting the stroke into boat moved and slipped"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="hwSl">–</b><span>slip during the drive</span></div>
+        <div class="ro"><b id="hwMw">–</b><span>missed water at entry</span></div>
+      </div>
+      <p id="hwNow" class="tag" style="font-size:1rem;margin:10px 0 4px"></p>
+      <div class="pick" role="group" aria-label="Examples">
+        <button type="button" data-p="start" aria-pressed="false">Start, slow boat</button>
+        <button type="button" data-p="slow" aria-pressed="false">Race pace, slow catch</button>
+        <button type="button" data-p="quick" aria-pressed="true">Race pace, quick catch</button>
+      </div>
+      <div class="pick hw-ex" role="group" aria-label="Exit style">
+        <button type="button" data-e="up" aria-pressed="false">Exit: lift straight up</button>
+        <button type="button" data-e="side" aria-pressed="true">Exit: slide out sideways</button>
+      </div>
+      <div class="pick hw-gm" role="group" aria-label="Snapshots">
+        <button type="button" data-g="water" aria-pressed="true">Snapshots stay in the water</button>
+        <button type="button" data-g="boat" aria-pressed="false">Snapshots move with the boat</button>
+      </div>
+      <div class="controls">
+        <div class="ctl"><label for="hwV">Boat speed <output id="hwVO"></output></label><input type="range" id="hwV" min="10" max="50" step="1" value="40"></div>
+        <div class="ctl"><label for="hwD">Time to bury the blade <output id="hwDO"></output></label><input type="range" id="hwD" min="5" max="25" step="1" value="7"></div>
+        <div class="ctl"><label for="hwK">Hands pulling back as the blade lands, share of boat speed <output id="hwKO"></output></label><input type="range" id="hwK" min="0" max="100" step="5" value="85"></div>
+        <div class="ctl"><label for="hwN">Entry angle: shaft lean forward as the blade enters <output id="hwNO"></output></label><input type="range" id="hwN" min="0" max="55" step="1" value="18"></div>
+        <div class="ctl"><label for="hwX">Exit angle: shaft lean back when the blade comes out <output id="hwXO"></output></label><input type="range" id="hwX" min="5" max="60" step="1" value="30"></div>
+      </div>
+      <h3>Blade angle across the stroke</h3>
+      <svg id="hwChart" viewBox="0 0 680 150" role="img" aria-label="Chart of blade angle across the stroke"></svg>
+      <h3>From behind the boat, at the exit</h3>
+      <svg id="hwRear" viewBox="0 0 680 200" role="img" aria-label="Blade leaving the water, seen from behind the boat, paddle on the left"></svg>
+      <p id="hwMsg"></p>
+      <button class="playbtn" id="hwPlay" type="button">Pause</button>
+      <p class="note">Blade colour: teal when 85% or more of the push drives the boat (within about 32° of vertical); amber when leaning forward and bouncing; red when braking, slipping or lifting water; grey when out of the water or slicing out cleanly. Slowed down 10 times. Model assumptions: the water is still and the camera moves with it; missed water is boat speed times the share of it the blade isn’t yet matching, times the time to bury the blade; slip during the drive rises gently up to the sweet spot and steeply beyond it; the top hand moves with the boat. Slip and stroke distances are illustrative, chosen to show the pattern, not measured.</p>
+    </div>
+    <div class="panel">
+      <h3>Why pulling faster than the water can take wastes effort</h3>
+      <p><b>Momentum and energy grow differently.</b> The push the boat gets comes from the momentum you give the water: its mass times the speed you push it back. The energy you spend grows with the square of that speed. Moving a lot of water slowly gives the same push as moving a little water fast, for far less wasted energy.</p>
+      <p><b>Blade size sets a limit.</b> The blade is a fixed size, so the amount of water it can hold at once has a limit. Pull harder than that and the blade slips more, and the low pressure behind it draws air down from the surface. The blade goes light, with bubbles and splash behind it. Burying the blade deeper raises this limit.</p>
+      <p><b>So strong paddlers have a sweet spot:</b> the highest force they can apply while the blade stays fully gripped. Past it, effort turns into slip and splash. Their advantage becomes a faster-building, fuller and more consistent stroke, not a harder one. The cue: <b>heavy and quiet</b>.</p>
+    </div>
+    <div class="panel">
+      <h3>Five ways to hold water</h3>
+      <p><b>1. Spear, then squeeze.</b> Bury the whole blade before applying pressure.</p>
+      <p><b>2. Get the shaft vertical with the top hand.</b> Drive it forward and down so the push points straight back.</p>
+      <p><b>3. Build pressure quickly but smoothly.</b> A squeeze, not a snatch.</p>
+      <p><b>4. Move the boat to the blade.</b> Imagine the blade set in concrete and pull the boat past it with legs, hips and trunk.</p>
+      <p><b>5. Leave at the hip, sideways.</b> Slide the blade out edge first rather than lifting water up behind you.</p>
+      <p><b>The faster the boat, the sharper the catch.</b> The shaft angle stays the same, but the blade must go in faster and already be moving back as it lands, or it slides forward through the water first.</p>
+    </div>
+    <div class="panel">
+      <h3>Drills</h3>
+      <div class="tablewrap"><table><tbody>
+        <tr><th>Catch and hold</th><td>Place the blade, pause with it buried and still, then squeeze. Separates placing from loading.</td></tr>
+        <tr><th>Quiet blade</th><td>Race pressure with no splash and no bubbles behind the blade. A partner or video checks.</td></tr>
+        <tr><th>Effort ladder</th><td>Short pieces at about 70%, 80%, 90% and 100% effort at the same rate. The sweet spot is the highest effort where the blade still looks quiet and boat speed still rises.</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORCE CHAIN -->
+<section class="view" id="v-chain" data-view="chain">
+  <div class="wrap">
+    <h2>Force chain: from blade to foot brace</h2>
+    <p class="lede">The water pushes the blade forward. That push only reaches the boat through your body, and into the boat through the seat and the foot brace. Every soft link acts like a spring: it gives way first and passes the push on late.</p>
+    <p class="note">Two arrows at the blade: the dashed arrow is the blade pushing the water back; the blue arrow is the water pushing the blade, and so the boat, forward. They are always equal and opposite.</p>
+    <div class="panel sim">
+      <div class="pick" role="group" aria-label="Examples">
+        <button type="button" data-p="lock" aria-pressed="true">Locked: core, hips and foot</button>
+        <button type="button" data-p="core" aria-pressed="false">Soft core</button>
+        <button type="button" data-p="foot" aria-pressed="false">Foot not pressing the brace</button>
+        <button type="button" data-p="loose" aria-pressed="false">Everything loose</button>
+      </div>
+      <svg id="fcSide" viewBox="0 0 680 290" role="img" aria-label="Paddler side view with springs at the core, seat and foot brace"></svg>
+      <div class="controls">
+        <div class="ctl"><label for="fcC">Core stiffness <output id="fcCO"></output></label><input type="range" id="fcC" min="0" max="100" step="1" value="90"></div>
+        <div class="ctl"><label for="fcH">Hip grip on the seat <output id="fcHO"></output></label><input type="range" id="fcH" min="0" max="100" step="1" value="80"></div>
+        <div class="ctl"><label for="fcF">Foot pressure on the brace <output id="fcFO"></output></label><input type="range" id="fcF" min="0" max="100" step="1" value="90"></div>
+      </div>
+      <div class="controls"><div class="ctl"><label for="fcRate">Stroke rate <output id="fcRateO"></output></label><input type="range" id="fcRate" min="50" max="100" step="1" value="75"></div><label class="slowtoggle"><input type="checkbox" id="fcSlow" checked> Slow motion (4 times slower)</label></div>
+      <svg id="fcChart" viewBox="0 0 680 180" role="img" aria-label="Chart of blade pull and push reaching the boat over time"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="fcR1">–</b><span>of the push reaches the boat while the blade is in</span></div>
+        <div class="ro"><b id="fcR2">–</b><span>peak push arrives late by</span></div>
+        <div class="ro"><b id="fcR3">–</b><span>body gives way by</span></div>
+        <div class="ro"><b id="fcR4">–</b><span>share through the foot brace</span></div>
+      </div>
+      <p id="fcMsg"></p>
+      <button class="playbtn" id="fcPlay" type="button">Pause</button>
+      <p class="note">Slowed down 4 times. Body movement is exaggerated so it can be seen. Model assumptions: the paddler’s body and the boat are two masses joined by springs for the core, the seat and the foot brace; a soft chain delays the push rather than losing it, so much of it arrives after the blade has left the water. In real paddling a body that gives way also loosens the blade’s grip, which this model leaves out. Stiffness values are illustrative.</p>
+    </div>
+    <div class="panel">
+      <h3>Feel it, then train it</h3>
+      <p><b>Analogy:</b> pushing a car while standing on ice. However strong your arms, if your feet slip the car doesn’t move. The foot brace is your grip on the boat.</p>
+      <p><b>On land:</b> sit on a bench with a resistance band anchored in front at blade height. Pull with feet lifted and a relaxed back, then again with the front foot pressed into a block and the core tight. A partner holding the band feels the difference at once.</p>
+      <p><b>On the water:</b> at low rate, focus only on pressing the front foot into the brace as the blade grips. Then pause at the catch, and drive with the legs first. The cue: <b>feel the foot press the brace at the same moment the blade locks.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- STRONG AND WEAKER -->
+<section class="view" id="v-pairs" data-view="pairs">
+  <div class="wrap">
+    <h2>Strong and weaker paddlers together</h2>
+    <p class="lede">The boat is always moving, so water rushes past the blade. To push the boat forward, the blade must move back faster than that water. If a paddler’s blade slows down but stays in the water, it gets dragged along, like a hand trailing in the water from a moving boat, and slows the boat down.</p>
+    <div class="panel sim">
+      <div class="pick" role="group" aria-label="Exit choice">
+        <button type="button" data-m="A" aria-pressed="true">Weaker paddler finishes the full stroke</button>
+        <button type="button" data-m="B" aria-pressed="false">Weaker paddler exits with the crew</button>
+      </div>
+      <div class="controls">
+        <div class="ctl"><label for="prGap">Weaker paddler’s drive is slower by <output id="prGapO">15%</output></label><input type="range" id="prGap" min="0" max="25" step="1" value="15"></div>
+      </div>
+      <svg id="prSide" viewBox="0 0 360 150" role="img" aria-label="Side view of a strong and a weaker paddler"></svg>
+      <svg id="prChart" viewBox="0 0 360 188" role="img" aria-label="Blade speed against boat speed during the drive"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="prNet">–</b><span>weaker paddler’s net push, compared with the strong paddler</span></div>
+        <div class="ro"><b id="prBrk">–</b><span>per stroke with the weaker blade braking</span></div>
+      </div>
+      <button class="playbtn" id="prPlay" type="button">Pause</button>
+      <p class="note">Red blade: moving slower than the water passing the boat, so it brakes. Animation slowed down four times. Model assumptions: the strong paddler matches the full-body stroke in the Rotation tab (1.1 m of blade travel in 0.22 s), and the weaker paddler covers the same stroke length more slowly; boat speed averages about 4 m/s, as in the Rotation tab; blade force grows with the square of how much faster the blade moves than the water; boat speed rises and falls through each stroke. Disturbed water from the blade ahead may also matter, but its size could not be verified, so it is left out.</p>
+    </div>
+    <div class="panel">
+      <h3>What this means for the crew</h3>
+      <p><b>One shared exit:</b> everyone leaves the water at the hip.</p>
+      <p><b>Weaker paddlers:</b> shorten at the back of the stroke, never at the catch, and train catch speed so the blade gets up to speed quickly.</p>
+      <p><b>Stronger paddlers:</b> use strength to keep the blade loaded, not to rush through the stroke.</p>
+    </div>
+    <div class="panel">
+      <h3>Update from the research</h3>
+      <p>Rowing research suggests strong and weaker paddlers in the same boat move their blades at nearly the same speed, because the boat sets the pace; the difference shows up as force. So the slower drive in this simulation best represents a paddler who can’t keep up, through fatigue or a weak catch, rather than strength differences alone. See the Evidence tab for the sources and an on-water test.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROTATION -->
+<section class="view" id="v-rotation" data-view="rotation">
+  <div class="wrap">
+    <h2>Rotation and blade speed</h2>
+    <p class="lede">Trunk rotation adds blade travel without adding drive time. More travel in the same time means a faster blade, and only a blade moving faster than the water passing the boat can drive it.</p>
+    <div class="panel">
+      <h3>Load a saved paddler</h3>
+      <select id="rtSel" aria-label="Saved profiles" class="fullsel"><option value="">Default paddler</option></select>
+      <p class="note">Profiles come from the Blade path tab. Loading one sets torso height, shoulder width and rotation.</p>
+    </div>
+    <div class="panel sim">
+      <div class="pick" role="group" aria-label="What drives the stroke">
+        <button type="button" data-r="arms" aria-pressed="false">Arms only</button>
+        <button type="button" data-r="hinge" aria-pressed="false">Hinge and arms</button>
+        <button type="button" data-r="full" aria-pressed="true">Full body with rotation</button>
+      </div>
+      <svg id="rtTop" viewBox="0 0 360 200" role="img" aria-label="Top-down view of a paddler rotating through the stroke"></svg>
+      <svg id="rtSide" viewBox="0 0 360 170" role="img" aria-label="Side view of the same stroke: hip hinge, torso, arms and paddle"></svg>
+      <svg id="rtBar" viewBox="0 0 360 70" role="img" aria-label="Where the blade travel comes from"></svg>
+      <h3 style="margin-top:12px">Body</h3>
+      <div class="controls">
+        <div class="ctl"><label for="rtRot">Trunk rotation at catch <output id="rtRotO"></output></label><input type="range" id="rtRot" min="0" max="60" step="1" value="40"></div>
+        <div class="ctl"><label for="rtHin">Forward hip hinge at catch <output id="rtHinO"></output></label><input type="range" id="rtHin" min="5" max="45" step="1" value="40"></div>
+        <div class="ctl"><label for="rtArm">Arm pull at the exit <output id="rtArmO"></output></label><input type="range" id="rtArm" min="0" max="30" step="1" value="10"><span class="note">How far the bottom hand is drawn back by bending the elbow at the end of the stroke. Good technique keeps this small and drives with the body. Pulling the blade on past the hip adds little: the blade leans back, lifts water and slows below the water speed (see Blade path).</span></div>
+        <div class="ctl"><label for="rtSw">Shoulder width <output id="rtSwO"></output></label><input type="range" id="rtSw" min="34" max="50" step="1" value="40"></div>
+        <div class="ctl"><label for="rtTor">Torso height, hip to shoulder <output id="rtTorO"></output></label><input type="range" id="rtTor" min="45" max="65" step="1" value="55"></div>
+      </div>
+      <h3>Pace</h3>
+      <div class="controls">
+        <div class="ctl"><label for="rtDt">Drive time, catch to exit <output id="rtDtO"></output></label><input type="range" id="rtDt" min="15" max="35" step="1" value="22"></div>
+        <div class="ctl"><label for="rtVb">Boat speed <output id="rtVbO"></output></label><input type="range" id="rtVb" min="30" max="55" step="1" value="40"></div>
+      </div>
+      <svg id="rtChart" viewBox="0 0 360 175" role="img" aria-label="Blade speed against boat speed through the drive"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="rtTrav">–</b><span>blade travel through the drive</span></div>
+        <div class="ro"><b id="rtMean">–</b><span>average blade speed</span></div>
+        <div class="ro"><b id="rtShare">–</b><span>of blade travel from rotation</span></div>
+        <div class="ro"><b id="rtPush">–</b><span>of the drive with the blade faster than the water</span></div>
+      </div>
+      <p id="rtMsg"></p>
+      <button class="playbtn" id="rtPlay" type="button">Pause</button>
+      <p class="note">Blade: teal when faster than the water passing the boat, red when slower, grey in the recovery. Animation slowed down. Model assumptions: rotation unwinds to square at the exit; the hip hinge finishes at 5°; the bottom hand works about 20 cm outside the paddling-side shoulder; the top hand acts as a pivot, so the blade travels about 1.6 times as far as the bottom hand; boat speed is held steady through the drive. The results depend strongly on drive time and the lever ratio, so treat them as a comparison between techniques, not exact speeds.</p>
+    </div>
+    <div class="panel">
+      <h3>The paddle lever: speed, not force</h3>
+      <p>With the top hand acting as the pivot, the blade sits further from the pivot than the bottom hand. So the blade moves faster than the bottom hand, but pushes with less force than the bottom hand applies.</p>
+      <p>The force comes from the body. Rotation connects the trunk, back and hips to the paddle, which is far more power than the arms can produce alone. The lever then turns that power into blade speed, and blade speed decides whether a blade drives the boat or brakes it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYNC -->
+<section class="view" id="v-sync" data-view="sync">
+  <div class="wrap">
+    <h2>Crew timing</h2>
+    <p class="lede">A paddler who catches late usually still leaves the water with the crew, so their stroke gets shorter. Across twenty paddlers, those small losses add up.</p>
+    <div class="panel sim">
+      <h3>See what timing costs us</h3>
+      <svg id="syncBoat" viewBox="0 0 360 120" role="img" aria-label="Top-down view of the crew with adjustable timing"></svg>
+      <div class="controls">
+        <div class="ctl"><label for="spread">Timing spread across the crew <output id="spreadOut">80 ms</output></label>
+        <input type="range" id="spread" min="0" max="200" step="10" value="80"></div>
+        <div class="ctl"><label for="rate">Stroke rate <output id="rateOut">80 per minute</output></label>
+        <input type="range" id="rate" min="50" max="110" step="1" value="80"></div>
+        <div class="ctl"><label for="base">Our race time when perfectly in time <output id="baseOut">55.0 s</output></label>
+        <input type="range" id="base" min="40" max="80" step="0.5" value="55"></div>
+      </div>
+      <svg id="speedTrace" viewBox="0 0 340 150" role="img" aria-label="Boat speed over three strokes, compared with a crew in perfect time"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="keptOut">–</b><span>of crew drive kept</span></div>
+        <div class="ro"><b id="lostOut">–</b><span>lost over the race</span></div>
+        <div class="ro"><b id="lenOut">–</b><span>of boat length behind at the line</span></div>
+      </div>
+      <p class="note">Model assumptions: a dragon boat of about 12.5m; each late paddler exits with the crew and loses the end of their stroke; boat speed follows the square root of average thrust. Real losses also include rolling, splash and blade clashes, which this model leaves out. Notice that the cost rises as the stroke rate rises, because the same delay is a bigger share of a shorter stroke.</p>
+      <button class="playbtn" id="syncPlay" type="button">Pause</button>
+    </div>
+
+    <div class="panel">
+      <h3>How we stay together</h3>
+      <div class="tablewrap"><table>
+        <tbody>
+          <tr><th>Watch</th><td>The front pair (strokers). If you can’t see them, follow the paddler diagonally ahead of you. Never watch your own blade.</td></tr>
+          <tr><th>Listen</th><td>One sound at the catch. Several sounds means several catches.</td></tr>
+          <tr><th>Match</th><td>Match the reach and the exit as well as the catch. Same length, same moment.</td></tr>
+          <tr><th>Balance</th><td>Both sides catch together and sit still. A rolling boat costs speed and forces the steerer to correct.</td></tr>
+          <tr><th>Trust the calls</th><td>Rate changes happen on the drummer’s or steerer’s call, never on one paddler’s feeling.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- RACE -->
+<section class="view" id="v-race" data-view="race">
+  <div class="wrap">
+    <p class="layer">Layer 3 of 3</p>
+    <h2>Race plan</h2>
+    <p class="lede">Use this page to plan our pacing. Choose the stroke rates and how quickly we settle after the start, and the simulation predicts our time and shows whether the crew’s reserve lasts to the line. Then take the best plan onto the water and test it.</p>
+    <div class="panel sim">
+      <svg id="rpChart" viewBox="0 0 680 270" role="img" aria-label="Boat speed, stroke rate and crew reserve over the race distance"></svg>
+      <div class="readouts">
+        <div class="ro"><b id="rpTime">–</b><span>predicted race time</span></div>
+        <div class="ro"><b id="rpFade">–</b><span id="rpFadeL">crew reserve</span></div>
+      </div>
+      <p id="rpMsg"></p>
+      <div class="pick" role="group" aria-label="Race distance">
+        <button type="button" data-d="200" aria-pressed="true">200 m</button>
+        <button type="button" data-d="250" aria-pressed="false">250 m</button>
+        <button type="button" data-d="500" aria-pressed="false">500 m</button>
+        <button type="button" data-d="1000" aria-pressed="false">1000 m</button>
+      </div>
+      <h3>Our crew</h3>
+      <div class="controls">
+        <div class="ctl"><label for="rpV">Boat speed at 75 strokes a minute <output id="rpVO"></output></label><input type="range" id="rpV" min="30" max="50" step="1" value="40"></div>
+        <div class="ctl"><label for="rpEnd">How long the crew can hold that pace <output id="rpEndO"></output></label><input type="range" id="rpEnd" min="30" max="150" step="5" value="60"></div>
+      </div>
+      <h3>Our plan</h3>
+      <div class="controls">
+        <div class="ctl"><label for="rpSR">Start rate <output id="rpSRO"></output></label><input type="range" id="rpSR" min="80" max="105" step="1" value="92"></div>
+        <div class="ctl"><label for="rpSS">Strokes at start rate (after 3 long strokes) <output id="rpSSO"></output></label><input type="range" id="rpSS" min="5" max="30" step="1" value="12"></div>
+        <div class="ctl"><label for="rpTR">Transition: strokes to settle onto race rate <output id="rpTRO"></output></label><input type="range" id="rpTR" min="0" max="30" step="1" value="8"></div>
+        <div class="ctl"><label for="rpRR">Race rate <output id="rpRRO"></output></label><input type="range" id="rpRR" min="55" max="95" step="1" value="75"></div>
+        <div class="ctl"><label for="rpFD">Finish: distance before the line to lift the rate <output id="rpFDO"></output></label><input type="range" id="rpFD" min="0" max="150" step="10" value="50"></div>
+        <div class="ctl"><label for="rpFL">Finish: rate lift <output id="rpFLO"></output></label><input type="range" id="rpFL" min="0" max="15" step="1" value="6"></div>
+      </div>
+      <div class="profrow">
+        <button type="button" class="idealbtn" id="rpBest">Find the best race rate and transition</button>
+        <button type="button" class="playbtn" id="rpPin">Keep this plan to compare</button>
+      </div>
+      <p class="note" id="rpBestNote"></p>
+      <div class="tablewrap"><table id="rpTable"><thead><tr><th>Plan</th><th>Start</th><th>Transition</th><th>Race rate</th><th>Finish</th><th>Time</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">How it works: each stroke rate gives a boat speed, with higher rates giving shorter strokes. Faster speed costs much more power, so the crew uses up its reserve above a sustainable pace and recovers below it. When the reserve runs out, the crew fades to that sustainable pace. How the reserve is estimated: the sustainable pace is set at about 90% of the speed in “Boat speed at 75 strokes a minute”, and the reserve is sized so the crew can hold that 75-stroke speed for exactly the time in “How long the crew can hold that pace”. Above the sustainable pace the reserve drains, faster the more you exceed it; below it, it refills. This follows the critical power idea used in endurance sport, simplified. Big rate changes from one stroke to the next upset the rhythm for a few strokes, so a smooth transition keeps more speed. All values are illustrative: set our crew’s speed and endurance from time trials, and treat the predicted times as a comparison between plans, not exact results.</p>
+      <svg id="raceChart" hidden></svg><div id="raceSteps" hidden></div>
+    </div>
+    <div class="panel">
+      <h3>Phases of the race</h3>
+      <p><b>Start:</b> three long, deep strokes to break the boat free, then short, fast strokes at the start rate to build speed.</p>
+      <p><b>Transition:</b> lengthen the stroke and settle onto race rate without losing boat speed. Too abrupt and the rhythm breaks; too long at a high rate and the reserve drains early.</p>
+      <p><b>Body:</b> hold race rate with full-length strokes.</p>
+      <p><b>Finish:</b> lift the rate on the call and commit everything to the line.</p>
+    </div>
+    <div class="panel">
+      <h3>Planned changes of pace</h3>
+      <p><b>Power call:</b> a set number of strokes (for example ten) with harder, longer pulls at the same rate. Use it to answer a crew alongside or to push through the middle.</p>
+      <p><b>Rate lift:</b> raise the rate for the finish. Only call it when the crew can keep full-length strokes at the higher rate.</p>
+      <p class="note">Every call is rehearsed in training with the exact words the drummer or steerer will use on race day.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="view" id="v-evidence" data-view="evidence">
+  <div class="wrap">
+    <h2>Evidence and how to test it</h2>
+    <p class="lede">What research says about strong and weaker paddlers together, and how to check it in our own boat.</p>
+    <div class="panel">
+      <h3>What the research says</h3>
+      <p><b>Blade speed is set mostly by the boat.</b> Everyone in a crew shares one flywheel, the boat. In a mixed rowing double studied by Valery Kleshnev, the stronger rower produced far more force and power, but his average handle speed was only slightly higher. Strong and weaker paddlers can move at nearly the same blade speed; the difference shows up as force.</p>
+      <p><b>Same timing doesn’t mean the same force curve.</b> In a small study of pair rowing, a pair with complementary force profiles went faster than a pair with identical ones. The evidence is thin, but it supports “same timing, different force”.</p>
+      <p><b>Synchrony keeps the boat level and stops blades braking it.</b> Better crew synchronisation has been found to improve the boat’s sideways stability. Out of time, blades also brake the boat: a late blade stays in the water after the boat has sped up and gets dragged, and a blade that lands while the others are already pulling slides before it grips. The Crew timing and Strong and weaker tabs show both. (The same study found that tight synchrony also makes the boat surge and pitch a little more, but the stability and braking benefits make moving together the right rule.)</p>
+      <p><b>Dragon boat research matches the braking finding.</b> Measurements of dragon boat paddles found the paddle moving with the boat during part of the stroke, a possible braking force. More skilled paddlers showed greater reach at water contact, faster force development on entry and higher paddle speed in the water.</p>
+      <p class="note">Sources: <a href="https://www.row2k.com/features/6618/rowing-science-the-biomechanics-of-coastal-rowing-and-mixed-crews/">Kleshnev, row2k: biomechanics of coastal rowing and mixed crews</a>; <a href="https://ojs.ub.uni-konstanz.de/cpa/article/view/3905/3622">pair rowing force profiles (ISBS proceedings)</a>; <a href="https://read.qxmd.com/read/27882632/rocking-the-boat-does-perfect-rowing-crew-synchronization-reduce-detrimental-boat-movements">Cuijpers et al., “Rocking the boat”</a>; <a href="https://vuir.vu.edu.au/39512">The biomechanics of dragon boat paddling (Victoria University)</a>. Most of this evidence comes from rowing.</p>
+    </div>
+    <div class="panel">
+      <h3>Our working rule</h3>
+      <p><b>Same entry, same exit, same blade speed through the water.</b> Stronger paddlers add force, not speed. Weaker paddlers protect their blade speed by catching quickly and exiting with the crew rather than extending the stroke.</p>
+    </div>
+    <div class="panel">
+      <h3>Test it in our boat</h3>
+      <div class="tablewrap"><table><tbody>
+        <tr><th>Measure</th><td>Boat speed with a GPS speed device or phone app, plus slow-motion side video to check entry and exit timing and blade angle.</td></tr>
+        <tr><th>Pieces</th><td>Short pieces of 100–200 m at a fixed stroke rate set by the drummer.</td></tr>
+        <tr><th>Compare</th><td>A: “same entry and same exit for everyone”. B: “same entry, finish your own stroke”. For the sweet spot: “all-out” against “heavy and quiet”.</td></tr>
+        <tr><th>Repeat</th><td>At least four of each, in both directions, to cancel out wind and current.</td></tr>
+        <tr><th>Judge by</th><td>Average speed and distance per stroke. Expect small differences of a few percent, so the repeats matter.</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Router ---------- */
+var views=["overview","physics","stroke","blade","water","chain","rotation","sync","pairs","race","evidence"];
+function route(){
+  var h=(location.hash||"").replace("#","");
+  if(views.indexOf(h)<0)h="overview";
+  document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("on",s.dataset.view===h);});
+  document.querySelectorAll("nav.tabs a").forEach(function(a){
+    if(a.getAttribute("href")==="#"+h){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"nearest"});}
+    else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- Crew pattern ---------- */
+// fixed timing pattern per paddler, -1..1 (positive = late)
+var pattern=[0.1,-0.4,0.6,-0.2,0.9,0.3,-0.7,0.5,-1,0.2,0.8,-0.5,0.4,-0.1,1,-0.8,0.7,-0.3,0.0,-0.6];
+
+function Boat(svg){
+  this.svg=svg; this.paddles=[]; this.spread=0; this.rate=80; this.t=0; this.playing=!reduce;
+  el("rect",{x:0,y:0,width:360,height:120,class:"water",rx:10},svg);
+  el("path",{d:"M24 60 C40 34 70 32 110 32 L300 32 C326 32 344 46 352 60 C344 74 326 88 300 88 L110 88 C70 88 40 86 24 60 Z",class:"hullc"},svg);
+  this.drum=el("circle",{cx:322,cy:60,r:7,class:"drum"},svg);
+  el("line",{x1:30,y1:60,x2:8,y2:60,class:"blade-in"},svg);
+  el("circle",{cx:36,cy:60,r:5,class:"pdl"},svg);
+  for(var r=0;r<10;r++){
+    var x=78+r*22;
+    for(var s=0;s<2;s++){
+      var y=s===0?44:76;
+      el("circle",{cx:x,cy:y,r:5,class:"pdl"},svg);
+      var ln=el("line",{x1:x,y1:y,x2:x,y2:y,class:"blade-in"},svg);
+      this.paddles.push({x:x,y:y,side:s,line:ln,i:r*2+s});
+    }
+  }
+}
+Boat.prototype.draw=function(){
+  var T=60/this.rate, d=0.42;
+  var crewP=(this.t%T)/T;
+  this.drum.setAttribute("r",crewP<0.12?9:7);
+  for(var k=0;k<this.paddles.length;k++){
+    var p=this.paddles[k];
+    var off=pattern[p.i]*this.spread/2/1000;
+    var ph=(((this.t-off)%T)+T)%T/T;
+    var dx, inW;
+    if(ph<d){dx=14-26*(ph/d);inW=true;}else{dx=-12+26*((ph-d)/(1-d));inW=false;}
+    var dir=p.side===0?-1:1;
+    p.line.setAttribute("x1",p.x);p.line.setAttribute("y1",p.y+dir*4);
+    p.line.setAttribute("x2",p.x+dx);p.line.setAttribute("y2",p.y+dir*(inW?26:20));
+    p.line.setAttribute("class",inW?"blade-in":"blade-out");
+  }
+};
+var boats=[];
+var hero=new Boat(document.getElementById("heroBoat"));
+var sync=new Boat(document.getElementById("syncBoat"));
+boats.push(hero,sync);
+var last=null;
+function frame(ts){
+  if(last===null)last=ts;
+  var dt=Math.min(0.05,(ts-last)/1000);last=ts;
+  boats.forEach(function(b){if(b.playing){b.t+=dt*0.6;b.draw();}});
+  requestAnimationFrame(frame);
+}
+boats.forEach(function(b){b.draw();});
+requestAnimationFrame(frame);
+function bindPlay(btn,b){
+  btn.textContent=b.playing?"Pause":"Play";
+  btn.addEventListener("click",function(){b.playing=!b.playing;btn.textContent=b.playing?"Pause":"Play";});
+}
+bindPlay(document.getElementById("heroPlay"),hero);
+bindPlay(document.getElementById("syncPlay"),sync);
+
+/* ---------- Power chart ---------- */
+var pc=document.getElementById("powerChart");
+(function(){
+  var L=40,R=325,Tp=15,B=170;
+  function X(v){return L+(v-0.85)/(1.2-0.85)*(R-L);}
+  function Y(p){return B-(p-0.5)/(1.8-0.5)*(B-Tp);}
+  [0.5,1,1.5].forEach(function(p){el("line",{x1:L,x2:R,y1:Y(p),y2:Y(p),class:"grid"},pc);var t=el("text",{x:L-6,y:Y(p)+4,"text-anchor":"end",class:"lbl"},pc);t.textContent=Math.round(p*100)+"%";});
+  [0.9,1,1.1,1.2].forEach(function(v){var t=el("text",{x:X(v),y:B+16,"text-anchor":"middle",class:"lbl"},pc);t.textContent=Math.round(v*100)+"%";});
+  el("line",{x1:L,x2:R,y1:B,y2:B,class:"axis"},pc);
+  var d="";for(var v=0.85;v<=1.2001;v+=0.01){var p=Math.pow(v,3);if(p>1.8)break;d+=(d?"L":"M")+X(v).toFixed(1)+" "+Y(p).toFixed(1);}
+  el("path",{d:d,class:"curve"},pc);
+  var t1=el("text",{x:L+4,y:Tp+8,class:"lbl"},pc);t1.textContent="Power needed";
+  var t2=el("text",{x:R,y:B-6,"text-anchor":"end",class:"lbl"},pc);t2.textContent="Boat speed";
+  var ref=el("line",{x1:X(1),x2:X(1),y1:Y(1),y2:B,class:"ref"},pc);
+  var g1=el("line",{class:"ref"},pc),g2=el("line",{class:"ref"},pc);
+  var dot=el("circle",{r:6,class:"dot"},pc);
+  function upd(){
+    var x=+document.getElementById("spd").value/100, v=1+x, p=Math.pow(v,3);
+    document.getElementById("spdOut").textContent=(x>=0?"+":"")+Math.round(x*100)+"%";
+    document.getElementById("pwrOut").textContent=((p-1)>=0?"+":"")+Math.round((p-1)*100)+"%";
+    dot.setAttribute("cx",X(v));dot.setAttribute("cy",Y(p));
+    g1.setAttribute("x1",X(v));g1.setAttribute("x2",X(v));g1.setAttribute("y1",Y(p));g1.setAttribute("y2",B);
+    g2.setAttribute("x1",L);g2.setAttribute("x2",X(v));g2.setAttribute("y1",Y(p));g2.setAttribute("y2",Y(p));
+  }
+  document.getElementById("spd").addEventListener("input",upd);upd();
+})();
+
+/* ---------- Blade angle ---------- */
+(function(){
+  var s=document.getElementById("bladeSvg");
+  var defs=el("defs",{},s);
+  var m=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",style:"fill:var(--ink)"},m);
+  var m2=el("marker",{id:"ah2",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"},defs);el("path",{d:"M0 0L10 5L0 10z",style:"fill:var(--gold)"},m2);
+  el("rect",{x:0,y:80,width:340,height:130,class:"water"},s);
+  el("line",{x1:0,x2:340,y1:80,y2:80,class:"waterline"},s);
+  var tb=el("text",{x:330,y:20,"text-anchor":"end",class:"lbl"},s);tb.textContent="Boat moves this way ←";
+  var shaft=el("line",{class:"shaft"},s);
+  var blade=el("polygon",{class:"bladepoly"},s);
+  var aF=el("line",{class:"arrowF"},s), aV=el("line",{class:"arrowV"},s);
+  var lF=el("text",{class:"lblb"},s), lV=el("text",{class:"lbl"},s);
+  function upd(){
+    var a=+document.getElementById("ang").value, r=a*Math.PI/180;
+    var px=170,py=95; // pivot near waterline
+    var ux=Math.sin(r), uy=Math.cos(r); // direction downwards along shaft (positive a = bottom swung back to the right)
+    var topx=px-ux*80, topy=py-uy*80, botx=px+ux*95, boty=py+uy*95;
+    shaft.setAttribute("x1",topx);shaft.setAttribute("y1",topy);shaft.setAttribute("x2",botx);shaft.setAttribute("y2",boty);
+    var bsx=px+ux*45,bsy=py+uy*45, nx=uy, ny=-ux, w=11;
+    blade.setAttribute("points",[bsx+nx*w,bsy+ny*w,botx+nx*w,boty+ny*w,botx-nx*w,boty-ny*w,bsx-nx*w,bsy-ny*w].map(function(v){return v.toFixed(1);}).join(" "));
+    // force on blade normal to blade face, pointing back (+x) = water pushed backwards
+    var cx=px+ux*72, cy=py+uy*72, L=70;
+    var fx=Math.cos(r)*L, fy=-Math.sin(r)*L;
+    aF.setAttribute("x1",cx);aF.setAttribute("y1",cy);aF.setAttribute("x2",cx+fx);aF.setAttribute("y2",cy);
+    aV.setAttribute("x1",cx+fx);aV.setAttribute("y1",cy);aV.setAttribute("x2",cx+fx);aV.setAttribute("y2",cy+fy);
+    aV.style.display=Math.abs(a)<2?"none":"";
+    lF.setAttribute("x",cx+fx/2);lF.setAttribute("y",cy-8);lF.setAttribute("text-anchor","middle");lF.textContent="Drives the boat";
+    lV.setAttribute("x",Math.min(330,cx+fx+6));lV.setAttribute("y",cy+fy/2+4);lV.textContent=Math.abs(a)<2?"":(fy<0?"Lifts water":"Pushes water down");
+    var eff=Math.round(Math.cos(r)*100);
+    document.getElementById("angOut").textContent=a+"°";
+    document.getElementById("effOut").textContent=eff+"%";
+    document.getElementById("angMsg").textContent= Math.abs(a)<5 ? "Close to vertical: almost all of your pull drives the boat forward." :
+      (a>0 ? "Blade slanting backwards, as at a late exit: part of your effort lifts water and pulls the boat down." :
+             "Blade slanting forwards, as at an early catch: part of your effort pushes water down and bounces the boat up.");
+  }
+  document.getElementById("ang").addEventListener("input",upd);upd();
+})();
+
+/* ---------- Sync model ---------- */
+(function(){
+  var st=document.getElementById("speedTrace");
+  var L=10,R=330,Tp=12,B=128;
+  el("line",{x1:L,x2:R,y1:B,y2:B,class:"axis"},st);
+  var refP=el("path",{class:"ref"},st), curP=el("path",{class:"curve"},st);
+  var t1=el("text",{x:L,y:B+16,class:"lbl"},st);t1.textContent="Boat speed over three strokes";
+  var t2=el("text",{x:R,y:Tp+2,"text-anchor":"end",class:"lbl"},st);t2.textContent="Dashed: crew in perfect time";
+  function simulate(spreadMs,rate){
+    var T=60/rate, drive=0.42*T, M=1780, c=27, A=110, dt=0.002, v=4.5, out=[];
+    var offs=pattern.map(function(p){return p*spreadMs/2000;});
+    function force(t){
+      var F=0;
+      for(var i=0;i<offs.length;i++){
+        var o=offs[i], len=o>0?Math.max(0,drive-o):drive; // late paddlers exit with the crew
+        var pp=((t-o)%T+T)%T;
+        if(pp<len)F+=A*Math.sin(Math.PI*pp/drive);
+      }
+      return F;
+    }
+    var steps=Math.round(T*3/dt), warm=Math.round(T*12/dt);
+    for(var k=0;k<warm+steps;k++){
+      var t=k*dt, F=force(t);
+      v+=(F-c*v*v)/M*dt;
+      if(k>=warm&&k%5===0)out.push(v);
+    }
+    var mean=out.reduce(function(a,b){return a+b;},0)/out.length;
+    return {trace:out,mean:mean};
+  }
+  function keptShare(spreadMs,rate){
+    var T=60/rate, drive=0.42*T, sum=0;
+    pattern.forEach(function(p){var late=Math.max(0,p*spreadMs/2000);var f=Math.min(1,late/drive);sum+=(1+Math.cos(Math.PI*f))/2;});
+    return sum/pattern.length;
+  }
+  function path(arr,lo,hi){
+    var d="";arr.forEach(function(v,i){var x=L+i/(arr.length-1)*(R-L);var y=B-(v-lo)/(hi-lo)*(B-Tp-10);d+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);});return d;
+  }
+  var timer=null;
+  function upd(){
+    var spread=+document.getElementById("spread").value, rate=+document.getElementById("rate").value, base=+document.getElementById("base").value;
+    document.getElementById("spreadOut").textContent=spread+" ms";
+    document.getElementById("rateOut").textContent=rate+" per minute";
+    document.getElementById("baseOut").textContent=base.toFixed(1)+" s";
+    sync.spread=spread; sync.rate=rate; if(!sync.playing)sync.draw();
+    var kept=keptShare(spread,rate), speed=Math.sqrt(kept), time=base/speed, lost=time-base;
+    var metres=200-200*speed; // distance short at the moment the in-time crew finishes
+    document.getElementById("keptOut").textContent=(kept*100).toFixed(1)+"%";
+    document.getElementById("lostOut").textContent=lost.toFixed(2)+" s";
+    document.getElementById("lenOut").textContent=(metres/12.5).toFixed(2);
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var ref=simulate(0,rate), cur=simulate(spread,rate);
+      var all=ref.trace.concat(cur.trace), lo=Math.min.apply(null,all)-0.05, hi=Math.max.apply(null,all)+0.05;
+      refP.setAttribute("d",path(ref.trace,lo,hi));
+      curP.setAttribute("d",path(cur.trace,lo,hi));
+    },60);
+  }
+  ["spread","rate","base"].forEach(function(id){document.getElementById(id).addEventListener("input",upd);});
+  upd();
+})();
+
+/* ---------- Stroke phases ---------- */
+var strokes=[
+ ["Set-up","Ready position before the catch.","Sit tall at the front of the seat, outside leg braced, hinge forward from the hips with a long, straight back.","Rounding the back to reach.","“Tall and long.”","Hold the set-up position for five seconds between strokes, then take one stroke."],
+ ["Catch","Lock the blade into the water.","Rotate and reach, spear the blade in cleanly and bury it fully before you pull. Top hand drives down.","Pulling before the blade is buried, so it slips.","“Bury, then pull.”","Catch-and-hold: place the blade, pause with it buried, then drive."],
+ ["Drive","Move the boat past the blade.","Push through the legs and unwind the trunk, keep the shaft close to vertical, apply power early.","Pulling with the arms only.","“Legs and back.”","Power strokes at low rate, focusing on early pressure."],
+ ["Exit","Leave the water cleanly.","Release at the hip with a quick upward slice. Do not pull past the hip.","Dragging the blade past the hip and lifting water.","“Out at the hip.”","Short pieces where partners call your exit point."],
+ ["Recovery","Reset and let the boat run.","Relaxed and controlled, arms leading back to the set-up, breathe. Do not throw your weight forward.","Rushing the recovery and checking the boat.","“Quick hands, quiet body.”","Pause paddling: stop at the end of the recovery on a call, then continue."]
+];
+var ss=document.getElementById("strokeSteps");
+strokes.forEach(function(s,i){
+  var d=document.createElement("div");d.className="step";
+  d.innerHTML="<h3>"+(i+1)+". "+s[0]+"</h3><p>"+s[1]+"</p><dl><dt>How</dt><dd>"+s[2]+"</dd><dt>Watch for</dt><dd>"+s[3]+"</dd><dt>Cue</dt><dd>"+s[4]+"</dd><dt>Drill</dt><dd>"+s[5]+"</dd></dl>";
+  ss.appendChild(d);
+});
+
+/* ---------- Race plan ---------- */
+var races={
+ "200":[["Start","0–20m","Three to five long, deep strokes to break the boat free, then short, fast strokes to build speed.",0,20,0.8,1.2],
+        ["Transition","20–50m","Lengthen the stroke and settle onto race rate without losing boat speed. This is where many races are lost.",20,50,1.2,1.0],
+        ["Body","50–150m","Hold race rate with full-length strokes. Use a power call to answer any crew alongside.",50,150,1.0,1.0],
+        ["Finish","150–200m","Lift the rate on the call and commit everything to the line, keeping the stroke long.",150,200,1.0,1.12]],
+ "250":[["Start","0–20m","Three to five long, deep strokes to break the boat free, then short, fast strokes to build speed.",0,20,0.8,1.2],
+        ["Transition","20–50m","Lengthen the stroke and settle onto race rate without losing boat speed. This is where many races are lost.",20,50,1.2,1.0],
+        ["Body","50–190m","Hold race rate with full-length strokes. The longer body rewards discipline; plan one power call at the halfway point.",50,190,1.0,1.0],
+        ["Finish","190–250m","Lift the rate on the call and commit everything to the line, keeping the stroke long.",190,250,1.0,1.12]]
+};
+function drawRace(dist){
+  var svg=document.getElementById("raceChart");svg.innerHTML="";
+  var L=46,R=330,Tp=16,B=150, max=+dist;
+  function X(m){return L+m/max*(R-L);} function Y(r){return B-(r-0.7)/(1.3-0.7)*(B-Tp);}
+  [["Higher",1.2],["Race rate",1.0],["Lower",0.8]].forEach(function(g){el("line",{x1:L,x2:R,y1:Y(g[1]),y2:Y(g[1]),class:"grid"},svg);var t=el("text",{x:L-4,y:Y(g[1])+4,"text-anchor":"end",class:"lbl"},svg);t.textContent=g[0];});
+  el("line",{x1:L,x2:R,y1:B,y2:B,class:"axis"},svg);
+  var ph=races[dist], d="";
+  ph.forEach(function(p,i){
+    var x0=X(p[3]),x1=X(p[4]);
+    if(i===0){d="M"+x0+" "+Y(p[5])+"C"+(x0+(x1-x0)*0.2)+" "+Y(p[5])+" "+(x0+(x1-x0)*0.4)+" "+Y(p[6])+" "+x1+" "+Y(p[6]);}
+    else d+="C"+(x0+(x1-x0)*0.4)+" "+Y(p[5])+" "+(x0+(x1-x0)*0.6)+" "+Y(p[6])+" "+x1+" "+Y(p[6]);
+    el("line",{x1:x0,x2:x0,y1:Tp,y2:B,class:"grid"},svg);
+    var t=el("text",{x:(x0+x1)/2,y:B+16,"text-anchor":"middle",class:"lbl"},svg);t.textContent=p[0];
+  });
+  el("path",{d:d,class:"curve"},svg);
+  var t2=el("text",{x:R,y:B+32,"text-anchor":"end",class:"lbl"},svg);t2.textContent=dist+"m";
+  var rs=document.getElementById("raceSteps");rs.innerHTML="";
+  ph.forEach(function(p,i){var dv=document.createElement("div");dv.className="step";dv.innerHTML="<h3>"+(i+1)+". "+p[0]+" <span class='note'>"+p[1]+"</span></h3><p>"+p[2]+"</p>";rs.appendChild(dv);});
+}
+document.querySelectorAll(".seg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+    drawRace(b.dataset.dist);
+  });
+});
+drawRace("200");
+
+route();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function $(id){return document.getElementById(id);}
+var TEAL="#1D9E75",AMB="#BA7517",RED="#E24B4A",GR="#888780",BL="#378ADD",PUR="#7F77DD";
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function visible(id){var s=$(id);return s&&s.classList.contains("on");}
+function lbl(svg,x,y,txt,anchor,fill){var t=E("text",{x:x,y:y,"text-anchor":anchor||"start","font-size":11,fill:fill||"var(--muted)","font-family":"Barlow,sans-serif"},svg);t.textContent=txt;return t;}
+
+/* ===== Blade path ===== */
+(function(){
+var SC=100,HX=272,HY=106,SEAT=0.42,FY=HY+SEAT*SC,WL=158,BC=190,PL=1.05*SC,LEAN=40*Math.PI/180;
+var B={arm:0.65,tor:0.55,thi:0.45,shi:0.48,sw:0.40,rot:40},C=0.6,X=0,TP=0.35,G={};
+function px(m){return HX-m*SC;}
+var sv=$("bpSide");
+E("rect",{x:0,y:WL,width:360,height:87,fill:BL,"fill-opacity":0.14},sv);
+E("line",{x1:0,x2:360,y1:WL,y2:WL,stroke:BL,"stroke-width":1.5},sv);
+E("path",{d:"M8 116 L352 116 L338 172 L22 172 Z",fill:"var(--surface)","fill-opacity":0.7,stroke:"var(--line)","stroke-width":1.5},sv);
+E("line",{x1:22,x2:352,y1:FY,y2:FY,stroke:"var(--muted)","stroke-width":1},sv);
+lbl(sv,12,16,"Bow, boat moving left");
+E("rect",{x:HX-8,y:HY+2,width:30,height:FY-HY-2,fill:GR,"fill-opacity":0.35},sv);
+var guides=E("g",{},sv);
+var leg=E("polyline",{fill:"none",stroke:"var(--ink)","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"},sv);
+var eDot=E("circle",{r:4,fill:"none",stroke:TEAL,"stroke-width":2},sv),xDot=E("circle",{r:4,fill:"none",stroke:PUR,"stroke-width":2},sv);
+var torso=E("line",{stroke:"var(--ink)","stroke-width":6,"stroke-linecap":"round"},sv);
+var head=E("circle",{r:8,fill:"var(--ink)"},sv);
+var armT=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv);
+var armB=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv);
+var shaft=E("line",{stroke:"#A0642A","stroke-width":4,"stroke-linecap":"round"},sv);
+var blade=E("polygon",{stroke:"#A0642A","stroke-width":1.5},sv);
+var fArr=E("line",{stroke:TEAL,"stroke-width":2.5},sv),vArr=E("line",{stroke:RED,"stroke-width":2.5},sv);
+function body(){var a=15*Math.PI/180,lim=(B.shi*0.98-SEAT)/B.thi;if(Math.sin(a)>lim)a=Math.asin(Math.max(-0.5,lim));
+var kh=B.thi*Math.sin(a),km=B.thi*Math.cos(a),drop=SEAT+kh,sh=Math.sqrt(Math.max(0,B.shi*B.shi-drop*drop));
+G.knee=km;G.kneeY=HY-kh*SC;G.foot=km+sh;G.reach=B.tor*Math.sin(LEAN)+0.8*B.arm+(B.sw/2)*Math.sin(B.rot*Math.PI/180);}
+function ang(m){var dx=(m-TP)*SC;dx=Math.max(-PL*0.95,Math.min(PL*0.95,dx));return Math.asin(dx/PL);}
+function col(a){var d=Math.abs(a)*180/Math.PI;return d<=15?TEAL:(d<=30?AMB:RED);}
+function deg(a){return Math.round(a*180/Math.PI);}
+function where(m){var f=G.foot,k=G.knee;if(m>f+0.1)return"well ahead of the foot";if(m>f+0.03)return"just ahead of the foot";if(m>=f-0.03)return"at the foot";if(m>k+0.03)return"between knee and foot";if(m>=k-0.03)return"at the knee";if(m>0.05)return"between hip and knee";if(m>=-0.05)return"at the hip";return"behind the hip";}
+function guidesDraw(){guides.innerHTML="";[[G.foot,"Foot"],[G.knee,"Knee"],[0,"Hip"],[G.reach,"Max reach"]].forEach(function(g,i){var x=px(g[0]);E("line",{x1:x,x2:x,y1:i===3?WL:116,y2:i===1&&Math.abs(G.foot-G.knee)<0.15?216:228,stroke:i===3?AMB:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 3"},guides);var close=Math.abs(G.foot-G.knee)<0.15;lbl(guides,x,i===3?WL+14:(i===1&&close?226:238),g[1],i===3?"end":"middle",i===3?AMB:null);});
+leg.setAttribute("points",HX+","+HY+" "+px(G.knee)+","+G.kneeY+" "+px(G.foot)+","+FY);}
+var cat=$("bpCat"),ext=$("bpExt"),top=$("bpTop");
+var acs=$("bpChart");
+function chart(){acs.innerHTML="";var L=36,R=352,T=14,Bt=124,M0=1.25,M1=-0.35;
+function XX(m){return L+(M0-m)/(M0-M1)*(R-L);}function YY(d){return Bt-(d+50)/100*(Bt-T);}
+E("rect",{x:L,y:YY(15),width:R-L,height:YY(-15)-YY(15),fill:TEAL,"fill-opacity":0.12},acs);
+[-45,-15,0,15,45].forEach(function(d){E("line",{x1:L,x2:R,y1:YY(d),y2:YY(d),stroke:"var(--line)","stroke-width":1},acs);lbl(acs,L-4,YY(d)+4,d+"°","end");});
+var cl=Math.abs(G.foot-G.knee)<0.15;[[G.foot,"Foot"],[G.knee,"Knee"],[0,"Hip"]].forEach(function(g,i){E("line",{x1:XX(g[0]),x2:XX(g[0]),y1:T,y2:Bt,stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 3"},acs);lbl(acs,XX(g[0])+(cl&&i<2?(i===0?-8:8):0),Bt+14,g[1],cl&&i<2?(i===0?"end":"start"):"middle");});
+var d="";for(var i=0;i<=100;i++){var m=C-(C-X)*i/100;d+=(i?"L":"M")+XX(m).toFixed(1)+" "+YY(deg(ang(m))).toFixed(1);}
+E("path",{d:d,fill:"none",stroke:"var(--ink)","stroke-width":2.5},acs);
+E("circle",{cx:XX(C),cy:YY(deg(ang(C))),r:4,fill:TEAL},acs);E("circle",{cx:XX(X),cy:YY(deg(ang(X))),r:4,fill:PUR},acs);
+lbl(acs,R,T-2,"Blade ahead of top hand","end");lbl(acs,R,Bt-4,"Blade behind top hand","end");
+lbl(acs,L,Bt+30,"Shaft angle along the stroke; band within 15° of vertical");}
+function calc(){var n=200,F=0,fwd=0,bo=0,li=0;for(var i=0;i<=n;i++){var f=i/n,m=C-(C-X)*f,a=ang(m),w=Math.sin(Math.PI*f);F+=w;fwd+=w*Math.cos(a);if(a>0)bo+=w*(1-Math.cos(a));else li+=w*(1-Math.cos(a));}
+$("bpFw").textContent=Math.round(fwd/F*100)+"%";$("bpLen").textContent=(C-X).toFixed(2)+" m";
+$("bpRch").textContent=G.reach.toFixed(2)+" m";$("bpFt").textContent=G.foot.toFixed(2)+" m";
+$("bpCatO").textContent=C.toFixed(2);$("bpExtO").textContent=X.toFixed(2);$("bpTopO").textContent=TP.toFixed(2);
+var ac=deg(ang(C)),ae=deg(ang(X));
+$("bpCatW").textContent="Enters "+where(C)+", shaft "+Math.abs(ac)+"° "+(ac>=0?"forward":"back");
+$("bpExtW").textContent="Exits "+where(X)+", shaft "+Math.abs(ae)+"° "+(ae>=0?"forward":"back");
+$("bpTopW").textContent="Top hand "+where(TP)+"; the shaft is vertical when the blade passes under it";
+var b=Math.round(bo/F*100),l=Math.round(li/F*100),m;
+if(b>=l&&b>3)m="Most of the waste is at the catch: the blade sits ahead of the top hand, so part of the push drives water down and bounces the boat.";
+else if(l>b&&l>3)m="Most of the waste is at the exit: the blade trails behind the top hand, so part of the pull lifts water and drags the boat down.";
+else m="The shaft stays close to vertical through most of the drive.";
+$("bpMsg").textContent=m+" Bounce "+b+"%, lifting water "+l+"%.";
+eDot.setAttribute("cx",px(C));eDot.setAttribute("cy",WL);xDot.setAttribute("cx",px(X));xDot.setAttribute("cy",WL);chart();}
+var t=0,CY=3.2,DR=0.45,play=!reduce;
+function setRate(){var r=+$("bpRate").value,slow=$("bpSlow").checked?4:1,old=CY;$("bpRateO").textContent=r+" per minute";DR=Math.min(0.55,Math.max(0.35,0.35+0.2*(r-50)/50));CY=60/r*slow;t=t/old*CY;}
+$("bpRate").addEventListener("input",setRate);$("bpSlow").addEventListener("change",setRate);setRate();
+function draw(){var p=(t%CY)/CY,m,inW,a,bx,by,tx,ty;
+// drive, then a gradual lift out, the recovery in the air, and a gradual drop in at the catch
+var EXo=0.08,ENo=0.12,g;function ez(z){z=Math.max(0,Math.min(1,z));return (1-Math.cos(Math.PI*z))/2;}
+if(p<DR){m=C-(C-X)*ez(p/DR);g=1;}
+else if(p<DR+EXo){m=X;g=1-ez((p-DR)/EXo);}
+else if(p<1-ENo){m=X+(C-X)*ez((p-DR-EXo)/(1-ENo-DR-EXo));g=0;}
+else{m=C;g=ez((p-(1-ENo))/ENo);}
+inW=g>0.5;bx=px(m);
+var wBy=BC,wTx=px(TP),wTy=BC-PL*Math.cos(ang(m)),lnA=Math.max(12*Math.PI/180,(55*Math.PI/180)*Math.max(0,Math.min(1,m/G.reach))),sxA=HX-B.tor*SC*Math.sin(lnA),syA=HY-B.tor*SC*Math.cos(lnA);
+// a paddler never drops the top hand below the shoulder: with a steep shaft the whole paddle sits higher and the blade is shallower
+var lift=Math.max(0,wTy-(syA+5));wTy-=lift;wBy=Math.max(WL+14,BC-lift);
+// in the air the top hand stays in front of the shoulder at about face height; the blade lifts straight out at the exit,
+// travels forward just above the water, and drops in at the catch point
+var aTx=sxA-B.arm*SC*0.92*Math.cos(55*Math.PI/180),aTy=syA-B.arm*SC*0.92*Math.sin(55*Math.PI/180),tX=bx-aTx,tY=(WL-22)-aTy,tL=Math.sqrt(tX*tX+tY*tY)||1,aBx=aTx+tX/tL*PL,aBy=Math.min(WL-8,aTy+tY/tL*PL);
+bx=aBx+(bx-aBx)*g;by=aBy+(wBy-aBy)*g;tx=aTx+(wTx-aTx)*g;ty=aTy+(wTy-aTy)*g;
+var LL=Math.sqrt((tx-bx)*(tx-bx)+(ty-by)*(ty-by))||PL;var ux=(tx-bx)/LL,uy=(ty-by)/LL;
+shaft.setAttribute("x1",tx);shaft.setAttribute("y1",ty);shaft.setAttribute("x2",bx-ux*20);shaft.setAttribute("y2",by-uy*20);
+var nx=-uy,ny=ux,w=6,h=24,x1=bx-ux*h,y1=by-uy*h,x2=bx+ux*h*0.2,y2=by+uy*h*0.2;
+blade.setAttribute("points",[x2+nx*w,y2+ny*w,x1+nx*w,y1+ny*w,x1-nx*w,y1-ny*w,x2-nx*w,y2-ny*w].map(function(v){return v.toFixed(1);}).join(" "));
+blade.setAttribute("fill",inW?col(ang(m)):GR);blade.setAttribute("fill-opacity",(0.5+0.5*g).toFixed(2));
+var bhx=tx+(bx-tx)*0.45,bhy=ty+(by-ty)*0.45;
+var ln=Math.max(12*Math.PI/180,(55*Math.PI/180)*Math.max(0,Math.min(1,m/G.reach)));
+var shx=HX-B.tor*SC*Math.sin(ln),shy=HY-B.tor*SC*Math.cos(ln);
+torso.setAttribute("x1",HX);torso.setAttribute("y1",HY);torso.setAttribute("x2",shx);torso.setAttribute("y2",shy);
+head.setAttribute("cx",shx-13*Math.sin(ln));head.setAttribute("cy",shy-13*Math.cos(ln));
+armT.setAttribute("x1",shx);armT.setAttribute("y1",shy);armT.setAttribute("x2",tx);armT.setAttribute("y2",ty);
+armB.setAttribute("x1",shx);armB.setAttribute("y1",shy);armB.setAttribute("x2",bhx);armB.setAttribute("y2",bhy);
+if(inW){var aa=ang(m),L=26;fArr.setAttribute("x1",bx);fArr.setAttribute("y1",by+32);fArr.setAttribute("x2",bx+L*Math.cos(aa));fArr.setAttribute("y2",by+32);vArr.setAttribute("x1",bx+L*Math.cos(aa));vArr.setAttribute("y1",by+32);vArr.setAttribute("x2",bx+L*Math.cos(aa));vArr.setAttribute("y2",by+32+L*Math.sin(aa));fArr.style.opacity=1;vArr.style.opacity=Math.abs(aa)>0.05?1:0;}else{fArr.style.opacity=0;vArr.style.opacity=0;}}
+var bIds=[["bpArm","arm"],["bpTor","tor"],["bpThi","thi"],["bpShi","shi"],["bpSw","sw"]];
+function readBody(){bIds.forEach(function(k){var v=+$(k[0]).value;B[k[1]]=v/100;$(k[0]+"O").textContent=v+" cm";});B.rot=+$("bpRot").value;$("bpRotO").textContent=B.rot+"°";body();cat.max=Math.round(G.reach*100);if(+cat.value>+cat.max)cat.value=cat.max;guidesDraw();}
+function readStroke(){C=+cat.value/100;X=Math.min(+ext.value/100,C-0.2);TP=+top.value/100;calc();}
+var cur="good",pbtns=document.querySelectorAll("#v-blade .pick button");
+function setPre(k){cur=k;pbtns.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===k?"true":"false");});}
+function applyPre(k){var f=Math.min(G.foot,G.reach);
+if(k==="good"){cat.value=Math.round(f*100);ext.value=0;top.value=Math.round(f*50);}
+if(k==="reach"){cat.value=Math.round(G.reach*100);ext.value=0;top.value=8;}
+if(k==="late"){cat.value=Math.round(f*100);ext.value=-28;top.value=Math.round(f*50);}
+setPre(k);readStroke();}
+bIds.concat([["bpRot","rot"]]).forEach(function(k){$(k[0]).addEventListener("input",function(){readBody();if(cur)applyPre(cur);else readStroke();});});
+// moving the catch or exit keeps the top hand stacked between them, so the shaft passes vertical mid-drive;
+// the top-hand slider can still be moved on its own to show what a misplaced top hand does
+[cat,ext].forEach(function(i){i.addEventListener("input",function(){setPre(null);top.value=Math.round((+cat.value+Math.min(+ext.value,+cat.value-20))/2);readStroke();});});
+top.addEventListener("input",function(){setPre(null);readStroke();});
+pbtns.forEach(function(b){b.addEventListener("click",function(){applyPre(b.dataset.p);});});
+var pb=$("bpPlay");pb.textContent=play?"Pause":"Play";pb.addEventListener("click",function(){play=!play;pb.textContent=play?"Pause":"Play";});
+/* profiles */
+var KEY="db-profiles",profiles={};
+try{profiles=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){profiles={};}
+var sel=$("bpSel"),nm=$("bpName"),err=$("bpErr"),stat=$("bpStatus");
+function fill(selected){sel.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="New profile";sel.appendChild(o);
+Object.keys(profiles).sort().forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;sel.appendChild(op);});sel.value=selected||"";}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(profiles));return true;}catch(e){return false;}}
+sel.addEventListener("change",function(){err.textContent="";var p=profiles[sel.value];if(!p){nm.value="";return;}
+nm.value=sel.value;$("bpArm").value=p.arm;$("bpTor").value=p.tor;$("bpThi").value=p.thi;$("bpShi").value=p.shi;$("bpSw").value=p.sw||40;$("bpRot").value=(p.rot==null?40:p.rot);readBody();
+cat.value=Math.min(p.cat,+cat.max);ext.value=p.ext;top.value=p.top;setPre(null);readStroke();stat.textContent="Loaded "+sel.value+".";});
+nm.addEventListener("input",function(){err.textContent="";});
+$("bpSave").addEventListener("click",function(){var n=nm.value.trim();if(!n){err.textContent="Enter a paddler name first.";nm.focus();return;}
+profiles[n]={arm:+$("bpArm").value,tor:+$("bpTor").value,thi:+$("bpThi").value,shi:+$("bpShi").value,sw:+$("bpSw").value,rot:+$("bpRot").value,cat:+cat.value,ext:+ext.value,top:+top.value};
+stat.textContent=persist()?"Saved "+n+" on this device.":"This browser couldn’t save the profile. Check that site storage is allowed.";fill(n);});
+$("bpDel").addEventListener("click",function(){var n=sel.value;if(!n){err.textContent="Choose a saved profile to delete.";return;}delete profiles[n];persist();fill("");nm.value="";stat.textContent="Deleted "+n+".";});
+fill("");readBody();applyPre("good");draw();
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;if(play&&visible("v-blade")){t+=d;draw();}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+
+/* ===== Strong and weaker ===== */
+(function(){
+var T=0.75,S=1.10,Ds=0.22,K=0.25,MEAN=0.859,dt=0.001,N=Math.round(T/dt);
+function vb(t){t=t%T;return t<0.33?3.9+0.3*Math.sin(Math.PI*t/0.33):3.9-0.1*Math.sin(Math.PI*(t-0.33)/0.42);}
+function u(t,D){var U=S/(MEAN*D);return t<D?U*Math.pow(Math.sin(Math.PI*t/D),K):0;}
+function exitAt(D){for(var t=D*0.5;t<D;t+=dt){if(u(t,D)<vb(t))return t;}return D;}
+var mode="A",gapV=0.15,M={},ch=$("prChart");
+function prof(D,ex){var pos=[],sl=[],x=0,p=0,n=0,b=0;for(var i=0;i<N;i++){var t=i*dt,inW=t<ex,s=u(t,D)-vb(t);if(inW){x+=u(t,D)*dt;var f=Math.sign(s)*s*s;if(f>0)p+=f;else n+=f;if(s<0)b++;}pos.push(x/S);sl.push(inW?s:null);}return{pos:pos,sl:sl,ex:ex,net:p+n,b:b,end:x/S};}
+function build(){var Dw=Ds*(1+gapV),Es=exitAt(Ds),Ew=mode==="A"?Dw:Es;
+M.s=prof(Ds,Es);M.w=prof(Dw,Ew);M.Dw=Dw;M.Es=Es;M.Ew=Ew;
+$("prNet").textContent=Math.max(0,Math.round(M.w.net/M.s.net*100))+"%";$("prBrk").textContent=M.w.b+" ms";drawChart();}
+function drawChart(){ch.innerHTML="";var L=34,R=352,Tp=8,B=136,X1=0.32;
+function X(t){return L+t/X1*(R-L);}function Y(v){return B-v/8*(B-Tp);}
+[0,2,4,6,8].forEach(function(v){E("line",{x1:L,x2:R,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":1},ch);lbl(ch,L-4,Y(v)+4,String(v),"end");});
+[0.1,0.2,0.3].forEach(function(s){lbl(ch,X(s),B+14,s+" s","middle");});
+lbl(ch,L+4,Tp+10,"Speed in m/s");
+var shade="";for(var i=0;i*dt<=X1;i++){var t=i*dt;if(t<M.Ew&&u(t,M.Dw)<vb(t)){shade+="M"+X(t).toFixed(1)+" "+Y(vb(t)).toFixed(1)+"L"+X(t).toFixed(1)+" "+Y(u(t,M.Dw)).toFixed(1);}}
+if(shade)E("path",{d:shade,stroke:RED,"stroke-opacity":0.35,"stroke-width":1.2},ch);
+function line(fn,ex,col,dash){var d="";for(var t=0;t<=Math.min(ex,X1)+1e-9;t+=0.004){d+=(d?"L":"M")+X(t).toFixed(1)+" "+Y(fn(t)).toFixed(1);}var a={d:d,fill:"none",stroke:col,"stroke-width":2.5};if(dash)a["stroke-dasharray"]="5 4";E("path",a,ch);}
+line(vb,X1,GR,true);line(function(t){return u(t,Ds);},M.Es,TEAL);line(function(t){return u(t,M.Dw);},M.Ew,PUR);
+[[M.Es,TEAL],[M.Ew,PUR]].forEach(function(e){E("line",{x1:X(e[0]),x2:X(e[0]),y1:Tp,y2:B,stroke:e[1],"stroke-width":1,"stroke-dasharray":"2 3"},ch);});
+[["Strong blade",TEAL],["Weaker blade",PUR],["Boat",GR]].forEach(function(l,i){var x=L+6+i*104;E("rect",{x:x,y:160,width:12,height:4,fill:l[1]},ch);lbl(ch,x+16,165,l[0]);});E("rect",{x:L+6,y:172,width:12,height:9,fill:RED,"fill-opacity":0.35},ch);lbl(ch,L+22,180,"Pink: weaker blade slower than the water, braking the boat");
+lbl(ch,R,Tp+10,"Exit gap "+Math.round(Math.abs(M.Ew-M.Es)*1000)+" ms","end");}
+var sv=$("prSide");
+E("rect",{x:0,y:95,width:360,height:55,fill:BL,"fill-opacity":0.14},sv);
+E("line",{x1:0,x2:360,y1:95,y2:95,stroke:BL,"stroke-width":1.5},sv);
+var stG=E("g",{},sv);
+E("path",{d:"M14 72 L346 72 L330 98 L34 98 Z",fill:"var(--surface)",stroke:"var(--line)","stroke-width":1.5},sv);
+lbl(sv,16,66,"Bow, boat moving left");
+var crewG=E("g",{},sv);
+var streaks=[];for(var i=0;i<14;i++){streaks.push({x:i*27,y:i%2?112:132,l:E("line",{stroke:BL,"stroke-opacity":0.5,"stroke-width":1.5,"stroke-linecap":"round"},stG)});}
+function paddler(sx,col){var g=E("g",{},crewG);E("circle",{cx:sx,cy:70,r:3,fill:col},g);return{sx:sx,col:col,torso:E("line",{stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round"},g),head:E("circle",{r:6,fill:"var(--ink)"},g),shaft:E("line",{stroke:"#A0642A","stroke-width":3,"stroke-linecap":"round"},g),blade:E("rect",{width:8,height:24,rx:2},g),rip:E("circle",{r:0,fill:"none",stroke:RED,"stroke-width":1.5},g)};}
+var PA=paddler(118,TEAL),PB=paddler(238,PUR);
+lbl(sv,118,140,"Strong","middle");lbl(sv,238,140,"Weaker","middle");
+function place(P,pr,t){var tt=t%T,i=Math.min(N-1,Math.floor(tt/dt)),inW=tt<pr.ex,bx,by,cX=P.sx-62,hX=P.sx+4;
+if(inW){bx=cX+pr.pos[i]*(hX-cX);by=100;}else{var r=(tt-pr.ex)/(T-pr.ex);bx=cX+pr.end*(1-r)*(hX-cX);by=62;}
+var lean=(bx-cX)/(hX-cX),shX=P.sx-26+lean*18,shY=40+lean*4;
+P.torso.setAttribute("x1",P.sx);P.torso.setAttribute("y1",68);P.torso.setAttribute("x2",shX);P.torso.setAttribute("y2",shY);
+P.head.setAttribute("cx",shX-4);P.head.setAttribute("cy",shY-9);
+P.shaft.setAttribute("x1",bx+2);P.shaft.setAttribute("y1",by-62);P.shaft.setAttribute("x2",bx+4);P.shaft.setAttribute("y2",by+4);
+P.blade.setAttribute("x",bx);P.blade.setAttribute("y",by);
+var s=pr.sl[i],c=!inW?GR:(s<0?RED:P.col);P.blade.setAttribute("fill",c);P.blade.setAttribute("fill-opacity",inW?1:0.5);
+if(inW&&s<0){P.rip.setAttribute("cx",bx+10);P.rip.setAttribute("cy",96);P.rip.setAttribute("r",6+((t*40)%8));P.rip.setAttribute("stroke-opacity",0.8);}else P.rip.setAttribute("stroke-opacity",0);}
+var t=0,play=!reduce;
+function render(){var v=vb(t%T);streaks.forEach(function(s){var x=((s.x+t*v*60)%380)-10;s.l.setAttribute("x1",x);s.l.setAttribute("x2",x+10);s.l.setAttribute("y1",s.y);s.l.setAttribute("y2",s.y);});place(PA,M.s,t);place(PB,M.w,t);}
+var mb=document.querySelectorAll("#v-pairs .pick button");
+mb.forEach(function(b){b.addEventListener("click",function(){mode=b.dataset.m;mb.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});build();});});
+var gIn=$("prGap");gIn.addEventListener("input",function(){gapV=+gIn.value/100;$("prGapO").textContent=gIn.value+"%";build();});
+var pb=$("prPlay");pb.textContent=play?"Pause":"Play";pb.addEventListener("click",function(){play=!play;pb.textContent=play?"Pause":"Play";});
+build();render();
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;if(play&&visible("v-pairs")){t+=d/4;render();}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function $(id){return document.getElementById(id);}
+function lbl(svg,x,y,txt,anchor,fill){var t=E("text",{x:x,y:y,"text-anchor":anchor||"start","font-size":11,fill:fill||"var(--muted)","font-family":"Barlow,sans-serif"},svg);t.textContent=txt;return t;}
+var TEAL="#1D9E75",AMB="#BA7517",RED="#E24B4A",GR="#888780",BL="#378ADD",PUR="#7F77DD";
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var LEV=1/0.62,MEAN=0.859,K=0.25,OUT=0.20,SC=100,HXp=255,HYp=140,EDGE=108;
+var R={};
+var ids=["rtRot","rtHin","rtArm","rtSw","rtTor","rtDt","rtVb"];
+function read(){R.rot=+$("rtRot").value;R.hin=+$("rtHin").value;R.arm=+$("rtArm").value/100;R.sw=+$("rtSw").value/100;R.tor=+$("rtTor").value/100;R.D=+$("rtDt").value/100;R.vb=+$("rtVb").value/10;
+$("rtRotO").textContent=R.rot+"°";$("rtHinO").textContent=R.hin+"°";$("rtArmO").textContent=Math.round(R.arm*100)+" cm";$("rtSwO").textContent=Math.round(R.sw*100)+" cm";$("rtTorO").textContent=Math.round(R.tor*100)+" cm";$("rtDtO").textContent=R.D.toFixed(2)+" s";$("rtVbO").textContent=R.vb.toFixed(1)+" m/s";
+var yh=R.sw/2+OUT,s5=Math.sin(5*Math.PI/180);
+R.yh=yh;R.cHin=Math.max(0,R.tor*(Math.sin(R.hin*Math.PI/180)-s5));R.cRot=yh*R.rot*Math.PI/180;R.cArm=R.arm;
+R.hand=R.cHin+R.cRot+R.cArm;R.blade=R.hand*LEV;R.mean=R.blade/R.D;R.peak=R.mean/MEAN;
+var n=200,on=0;for(var i=0;i<n;i++){if(u((i+0.5)/n*R.D)>R.vb)on++;}R.push=on/n;
+$("rtTrav").textContent=R.blade.toFixed(2)+" m";$("rtMean").textContent=R.mean.toFixed(1)+" m/s";
+$("rtShare").textContent=(R.hand>0?Math.round(R.cRot/R.hand*100):0)+"%";$("rtPush").textContent=Math.round(R.push*100)+"%";
+var m;if(R.peak<=R.vb)m="The blade never moves faster than the water passing the boat, so it cannot drive the boat. It only drags.";
+else if(R.mean<R.vb)m="The blade only gets ahead of the water briefly. Most of the drive is spent catching up, and the start and end of the stroke brake the boat.";
+else m="The blade moves faster than the water through most of the drive, so most of the stroke drives the boat.";
+$("rtMsg").textContent=m;bar();chart();}
+function u(t){return t<R.D&&t>0?R.peak*Math.pow(Math.sin(Math.PI*t/R.D),K):0;}
+function bar(){var s=$("rtBar");s.innerHTML="";var L=10,W=340,tot=Math.max(R.hand,0.001),x=L,max=0.9;var scale=W/Math.max(max,R.hand);
+lbl(s,L,14,"Where the bottom hand’s travel comes from");
+[[R.cRot,TEAL,"Rotation"],[R.cHin,AMB,"Hip hinge"],[R.cArm,PUR,"Arms"]].forEach(function(c){var w=c[0]*scale;if(w>0.5){E("rect",{x:x,y:22,width:w,height:18,fill:c[1]},s);}x+=w;});
+var lx=L;[[R.cRot,TEAL,"Rotation"],[R.cHin,AMB,"Hip hinge"],[R.cArm,PUR,"Arms"]].forEach(function(c){E("rect",{x:lx,y:52,width:10,height:10,fill:c[1]},s);var t=lbl(s,lx+14,61,c[2]+" "+Math.round(c[0]*100)+" cm");lx+=112;});}
+function chart(){var s=$("rtChart");s.innerHTML="";var L=34,Rr=352,T=10,B=136,YM=8;
+function X(t){return L+t/R.D*(Rr-L);}function Y(v){return B-Math.min(v,YM)/YM*(B-T);}
+[0,2,4,6,8].forEach(function(v){E("line",{x1:L,x2:Rr,y1:Y(v),y2:Y(v),stroke:"var(--line)","stroke-width":1},s);lbl(s,L-4,Y(v)+4,String(v),"end");});
+lbl(s,L,B+14,"Catch");lbl(s,Rr,B+14,"Exit","end");lbl(s,(L+Rr)/2,B+14,"Speed in m/s through the drive","middle");
+var n=120;for(var i=0;i<=n;i++){var t=i/n*R.D,v=u(t),c=v>R.vb?TEAL:RED;E("line",{x1:X(t),x2:X(t),y1:Y(R.vb),y2:Y(v),stroke:c,"stroke-opacity":0.3,"stroke-width":2.2},s);}
+E("line",{x1:L,x2:Rr,y1:Y(R.vb),y2:Y(R.vb),stroke:GR,"stroke-width":2.5,"stroke-dasharray":"5 4"},s);
+var d="";for(var j=0;j<=n;j++){var tt=j/n*R.D;d+=(j?"L":"M")+X(tt).toFixed(1)+" "+Y(u(tt)).toFixed(1);}
+E("path",{d:d,fill:"none",stroke:"var(--ink)","stroke-width":2.5},s);
+E("rect",{x:L+4,y:160,width:12,height:4,fill:"var(--ink)"},s);lbl(s,L+20,165,"Blade");
+E("rect",{x:L+80,y:160,width:12,height:4,fill:GR},s);lbl(s,L+96,165,"Water passing the boat");
+if(R.peak>YM)lbl(s,Rr,T+10,"Peak "+R.peak.toFixed(1)+" m/s","end");}
+/* top-down view */
+var sv=$("rtTop");
+E("rect",{x:0,y:0,width:360,height:EDGE,fill:BL,"fill-opacity":0.14},sv);
+E("rect",{x:0,y:EDGE,width:360,height:200-EDGE,fill:"var(--surface)"},sv);
+E("line",{x1:0,x2:360,y1:EDGE,y2:EDGE,stroke:"var(--muted)","stroke-width":2},sv);
+lbl(sv,10,16,"Seen from above, bow to the left");lbl(sv,10,EDGE-6,"Water");lbl(sv,10,EDGE+16,"Boat");
+E("rect",{x:HXp-6,y:HYp-22,width:22,height:44,rx:3,fill:GR,"fill-opacity":0.35},sv);
+var hips=E("line",{x1:HXp,x2:HXp,y1:HYp-18,y2:HYp+18,stroke:AMB,"stroke-width":5,"stroke-linecap":"round"},sv);
+var trail=E("line",{stroke:TEAL,"stroke-width":2,"stroke-dasharray":"3 3","stroke-opacity":0.6},sv);
+var shL=E("line",{stroke:"var(--ink)","stroke-width":7,"stroke-linecap":"round"},sv);
+var armB=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv);
+var armT=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv);
+var shaft=E("line",{stroke:"#A0642A","stroke-width":4,"stroke-linecap":"round"},sv);
+var blade=E("line",{"stroke-width":5,"stroke-linecap":"round"},sv);
+var head=E("circle",{r:10,fill:"var(--ink)"},sv);
+var rotTxt=lbl(sv,350,196,"","end");
+/* side view of the same stroke, same horizontal scale as the top view */
+var ss=$("rtSide"),SWL=118,SHY=96,FTX=HXp-60,FTY=128;
+E("rect",{x:0,y:SWL,width:360,height:52,fill:BL,"fill-opacity":0.14},ss);
+E("line",{x1:0,x2:360,y1:SWL,y2:SWL,stroke:BL,"stroke-width":1.5},ss);
+E("path",{d:"M24 104 L346 104 L332 132 L40 132 Z",fill:"var(--surface)",stroke:"var(--line)","stroke-width":1.5},ss);
+lbl(ss,10,16,"Seen from the side, bow to the left");
+E("rect",{x:HXp-4,y:SHY+2,width:22,height:12,rx:2,fill:GR,"fill-opacity":0.5},ss);
+E("rect",{x:FTX-10,y:FTY-24,width:8,height:24,rx:2,fill:GR,"fill-opacity":0.6},ss);
+var sLeg=E("polyline",{fill:"none",stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},ss);
+var sTor=E("line",{stroke:"var(--ink)","stroke-width":5,"stroke-linecap":"round"},ss);
+var sHead=E("circle",{r:8,fill:"var(--ink)"},ss);
+var sArmT=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},ss);
+var sArmB=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},ss);
+var sShaft=E("line",{stroke:"#A0642A","stroke-width":4,"stroke-linecap":"round"},ss);
+var sBlade=E("line",{"stroke-width":7,"stroke-linecap":"round"},ss);
+var sTxt=lbl(ss,350,164,"","end");
+var t=0,CY=3.2,DR=0.45,play=!reduce;
+function ease(x){return (1-Math.cos(Math.PI*x))/2;}
+function pose(p){var rot=R.rot*Math.PI/180,h0=R.hin*Math.PI/180,h1=5*Math.PI/180;
+var phi=rot*(1-p),lean=h0+(h1-h0)*p,armB2=R.arm*p;
+var scx=HXp-R.tor*SC*Math.sin(lean),scy=HYp,hw=R.sw/2*SC;
+var ox=scx-hw*Math.sin(phi),oy=scy-hw*Math.cos(phi),ix=scx+hw*Math.sin(phi),iy=scy+hw*Math.cos(phi);
+var handM=R.tor*Math.sin(lean)+R.yh*phi+0.15-armB2;return{scx:scx,scy:scy,ox:ox,oy:oy,ix:ix,iy:iy,handM:handM,phi:phi};}
+function draw(){var p=(t%CY)/CY,inW=p<DR,q=inW?ease(p/DR):1-ease((p-DR)/(1-DR));
+var P=pose(q),c=pose(0),e=pose(1),pivM=(c.handM+e.handM)/2;
+var hx=HXp-P.handM*SC,hy=HYp-R.yh*SC,pvx=HXp-pivM*SC;
+var bM=pivM+(P.handM-pivM)*LEV,bx=HXp-bM*SC;
+// the top hand is carried by the body too: it travels back with the stroke, about a third as far as the bottom hand
+// (blade travel and the readouts are unchanged; this only stops the top hand looking pinned in place)
+pvx=pvx+0.35*(hx-(HXp-pivM*SC));
+shL.setAttribute("x1",P.ox);shL.setAttribute("y1",P.oy);shL.setAttribute("x2",P.ix);shL.setAttribute("y2",P.iy);
+head.setAttribute("cx",P.scx);head.setAttribute("cy",P.scy);
+armB.setAttribute("x1",P.ox);armB.setAttribute("y1",P.oy);armB.setAttribute("x2",hx);armB.setAttribute("y2",hy);
+armT.setAttribute("x1",P.ix);armT.setAttribute("y1",P.iy);armT.setAttribute("x2",pvx);armT.setAttribute("y2",hy+4);
+shaft.setAttribute("x1",pvx);shaft.setAttribute("y1",hy+4);shaft.setAttribute("x2",bx);shaft.setAttribute("y2",hy-26);
+var col=GR;if(inW){col=u((p/DR)*R.D)>R.vb?TEAL:RED;}
+blade.setAttribute("x1",bx);blade.setAttribute("x2",bx);blade.setAttribute("y1",hy-38);blade.setAttribute("y2",hy-18);blade.setAttribute("stroke",col);blade.setAttribute("stroke-opacity",inW?1:0.5);
+var cb=HXp-(pivM+(c.handM-pivM)*LEV)*SC,eb=HXp-(pivM+(e.handM-pivM)*LEV)*SC;
+trail.setAttribute("x1",cb);trail.setAttribute("x2",eb);trail.setAttribute("y1",hy-46);trail.setAttribute("y2",hy-46);
+rotTxt.textContent="Shoulders turned "+Math.round(P.phi*180/Math.PI)+"° against the hips";
+// side view: hip hinge leans the trunk, rotation brings the paddling-side shoulder forward (same x as the top view)
+var lean=R.hin*Math.PI/180+(5-R.hin)*Math.PI/180*q,sShX=P.ox,sShY=SHY-R.tor*SC*Math.cos(lean),SL=100;
+var lx=FTX-HXp,ly=FTY-SHY,ld=Math.sqrt(lx*lx+ly*ly),la=Math.acos(Math.min(1,(45*45+ld*ld-48*48)/(2*45*ld))),lb=Math.atan2(ly,lx)+la,kx=HXp+45*Math.cos(lb),ky=SHY+45*Math.sin(lb);if(ky>SHY){lb=Math.atan2(ly,lx)-la;kx=HXp+45*Math.cos(lb);ky=SHY+45*Math.sin(lb);}sLeg.setAttribute("points",HXp+","+SHY+" "+kx+","+ky+" "+FTX+","+FTY);
+sTor.setAttribute("x1",HXp);sTor.setAttribute("y1",SHY);sTor.setAttribute("x2",sShX);sTor.setAttribute("y2",sShY);
+sHead.setAttribute("cx",sShX-10*Math.sin(lean)-4);sHead.setAttribute("cy",sShY-12*Math.cos(lean));
+// the side view keeps the top hand closer over the blade than the top view's fixed pivot, as a real paddler does
+var sby,txS,tyS,sbx=bx;
+if(inW){sby=SWL+26;txS=bx+(pvx-bx)*0.45;tyS=sby-Math.sqrt(Math.max(1,SL*SL-(bx-txS)*(bx-txS)));}
+else{txS=sShX-12;tyS=sShY-26;var gx=bx-txS,gy=(SWL-12)-tyS,gl=Math.sqrt(gx*gx+gy*gy)||1;sbx=txS+gx/gl*SL;sby=Math.min(SWL-10,tyS+gy/gl*SL);}
+bx=sbx;
+var fr=0.45,bhy=tyS+(sby-tyS)*fr,bhx=txS+(bx-txS)*fr;
+sShaft.setAttribute("x1",txS);sShaft.setAttribute("y1",tyS);sShaft.setAttribute("x2",bx);sShaft.setAttribute("y2",sby-10);
+sBlade.setAttribute("x1",bx-(bx-txS)/SL*6);sBlade.setAttribute("y1",sby-10);sBlade.setAttribute("x2",bx+(bx-txS)/SL*10);sBlade.setAttribute("y2",sby+12);sBlade.setAttribute("stroke",col);sBlade.setAttribute("stroke-opacity",inW?1:0.5);
+sArmT.setAttribute("x1",sShX);sArmT.setAttribute("y1",sShY);sArmT.setAttribute("x2",txS);sArmT.setAttribute("y2",tyS);
+sArmB.setAttribute("x1",sShX);sArmB.setAttribute("y1",sShY);sArmB.setAttribute("x2",bhx);sArmB.setAttribute("y2",bhy);
+sTxt.textContent="Trunk leaning "+Math.round(lean*180/Math.PI)+"° forward";}
+var pre={arms:[0,5,25],hinge:[0,40,10],full:[40,40,10]},pb=document.querySelectorAll("#v-rotation .pick button");
+function setPre(k){pb.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.r===k?"true":"false");});}
+pb.forEach(function(b){b.addEventListener("click",function(){var v=pre[b.dataset.r];$("rtRot").value=v[0];$("rtHin").value=v[1];$("rtArm").value=v[2];setPre(b.dataset.r);read();if(!play)draw();});});
+ids.forEach(function(id){$(id).addEventListener("input",function(){if(["rtRot","rtHin","rtArm"].indexOf(id)>=0)setPre(null);read();if(!play)draw();});});
+var sel=$("rtSel");
+function profs(){try{return JSON.parse(localStorage.getItem("db-profiles")||"{}")||{};}catch(e){return {};}}
+function fillSel(){var cur=sel.value,P=profs();sel.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="Default paddler";sel.appendChild(o);Object.keys(P).sort().forEach(function(n){var op=document.createElement("option");op.value=n;op.textContent=n;sel.appendChild(op);});sel.value=P[cur]?cur:"";}
+sel.addEventListener("focus",fillSel);
+window.addEventListener("hashchange",function(){if(location.hash==="#rotation")fillSel();});
+sel.addEventListener("change",function(){var P=profs()[sel.value];if(!P){$("rtTor").value=55;$("rtSw").value=40;$("rtRot").value=40;}else{$("rtTor").value=P.tor;$("rtSw").value=P.sw||40;$("rtRot").value=(P.rot==null?40:P.rot);}setPre(null);read();if(!play)draw();});
+var btn=$("rtPlay");btn.textContent=play?"Pause":"Play";btn.addEventListener("click",function(){play=!play;btn.textContent=play?"Pause":"Play";});
+fillSel();read();draw();
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;var on=document.getElementById("v-rotation").classList.contains("on");if(play&&on){t+=d;draw();}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function T(p,x,y,s,o){var e=E("text",Object.assign({x:x,y:y,"font-size":13,fill:"var(--muted)","font-family":"Barlow,sans-serif"},o||{}),p);e.textContent=s;return e;}
+function $(id){return document.getElementById(id);}
+function visible(id){var s=$(id);return s&&s.classList.contains("on");}
+var TEAL="#1D9E75",RED="#E24B4A",AMB="#BA7517",BL="#378ADD",GR="#888780";
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function markers(svg,pre){var defs=E("defs",{},svg);[["T",TEAL],["R",RED],["A",AMB],["K","var(--ink)"],["B",BL]].forEach(function(m){var mk=E("marker",{id:pre+m[0],viewBox:"0 0 10 10",refX:7,refY:5,markerWidth:3,markerHeight:3,orient:"auto-start-reverse"},defs);E("path",{d:"M0 1L9 5L0 9z",style:"fill:"+m[1]},mk);});}
+function ease(z){z=Math.max(0,Math.min(1,z));return (1-Math.cos(Math.PI*z))/2;}
+function arrow(a,x1,y1,dx,dy,on){a.setAttribute("x1",x1);a.setAttribute("y1",y1);a.setAttribute("x2",x1+dx);a.setAttribute("y2",y1+dy);a.style.opacity=on?1:0;}
+
+/* ===== Holding water ===== */
+(function(){
+var WL=80,PX=250,X0=470,HALF=60,SLOW=10,PRE=0.16,RAMP=0.08,FMAX=95,TH=0.85,VD=181,LIFT=0.07,GSTEP=0.025;
+var sv=$("hwSide");markers(sv,"hwa");
+E("rect",{x:0,y:WL,width:680,height:200,fill:BL,"fill-opacity":0.13},sv);
+E("line",{x1:0,x2:680,y1:WL,y2:WL,stroke:BL,"stroke-width":1.5},sv);
+T(sv,12,20,"← Boat moving left. The water stays still.");
+E("line",{x1:X0,x2:X0,y1:WL-8,y2:WL+20,stroke:AMB,"stroke-width":2,"stroke-dasharray":"4 4"},sv);E("circle",{cx:X0,cy:WL,r:4,fill:AMB},sv);
+T(sv,X0+6,WL-10,"Entry",{"font-size":11});
+var ghostG=E("g",{},sv),ghosts=[];for(var gi=0;gi<48;gi++)ghosts.push(E("rect",{x:-8,y:-HALF,width:16,height:HALF*2,rx:4,"fill-opacity":0.2},ghostG));
+var anchorG=E("g",{},sv),anchorLine=E("line",{stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"2 4"},anchorG),anchorPin=E("path",{fill:"var(--ink)"},anchorG),anchorLab=T(anchorG,0,0,"Anchor: where the blade gripped",{"font-size":11,fill:"var(--ink)"});
+var perfect=E("rect",{x:-8,y:-HALF,width:16,height:HALF*2,rx:4,fill:"none",stroke:"var(--ink)","stroke-width":1.5,"stroke-dasharray":"4 3"},sv);
+var hull=E("path",{fill:"var(--surface)",stroke:"var(--muted)","stroke-width":1},sv);
+var trail=E("path",{fill:"none",stroke:RED,"stroke-width":3,"stroke-linecap":"round"},sv);
+var shaft=E("line",{stroke:"#A0642A","stroke-width":4,"stroke-linecap":"round"},sv);
+var blade=E("rect",{x:-8,y:-HALF,width:16,height:HALF*2,rx:4},sv);
+var bub=[];for(var bi=0;bi<10;bi++)bub.push(E("circle",{fill:"none",stroke:AMB,"stroke-width":1.5},sv));
+var vRef=E("line",{stroke:"var(--muted)","stroke-width":1.5,"stroke-dasharray":"3 3"},sv);
+var arc=E("path",{fill:"none",stroke:"var(--ink)","stroke-width":2},sv);
+var angT=E("text",{"font-size":13,"font-weight":600,fill:"var(--ink)","font-family":"Barlow,sans-serif"},sv);
+var aR=E("line",{stroke:RED,"stroke-width":4,"marker-end":"url(#hwaR)"},sv),aK=E("line",{stroke:"var(--ink)","stroke-width":2,"stroke-dasharray":"4 3","marker-end":"url(#hwaK)"},sv),aT=E("line",{stroke:TEAL,"stroke-width":5,"marker-end":"url(#hwaT)"},sv),aA=E("line",{stroke:AMB,"stroke-width":5,"marker-end":"url(#hwaA)"},sv);
+var brG=E("g",{},sv),brL=E("path",{fill:"none",stroke:RED,"stroke-width":2.5},brG),brT=E("text",{"font-size":14,"font-weight":600,fill:RED,"font-family":"Barlow,sans-serif"},brG);
+var drops=[];for(var i=0;i<6;i++)drops.push(E("circle",{fill:BL},sv));
+var sb=$("hwBar"),BX=20,BW=640,BMAX=1.4;
+T(sb,BX,14,"Blade travel relative to the boat during the drive",{"font-size":12});
+E("rect",{x:BX,y:20,width:BW,height:30,rx:4,fill:"none",stroke:"var(--line)","stroke-width":1},sb);
+var b1=E("rect",{x:BX,y:20,height:30,rx:4,fill:TEAL},sb),b2=E("rect",{y:20,height:30,fill:RED},sb);
+var sbT1=T(sb,BX,72,"",{fill:TEAL,"font-weight":600}),sbT2=T(sb,BX+BW,72,"",{fill:RED,"font-weight":600,"text-anchor":"end"}),sbT3=T(sb,BX,88,"",{"font-size":12});
+var ac=$("hwChart"),CL=48,CR=668,CT=10,CB=120;function AY(deg){return CT+(60-deg)/120*(CB-CT);}
+E("rect",{x:CL,y:AY(31.8),width:CR-CL,height:AY(-31.8)-AY(31.8),fill:TEAL,"fill-opacity":0.12},ac);
+[60,30,0,-30,-60].forEach(function(g){E("line",{x1:CL,x2:CR,y1:AY(g),y2:AY(g),stroke:"var(--line)","stroke-width":1},ac);T(ac,CL-6,AY(g)+4,(g>0?g+"° fwd":g<0?(-g)+"° back":"0°"),{"text-anchor":"end","font-size":11});});
+T(ac,CR,AY(31.8)-4,"Effective range, 85%",{"text-anchor":"end","font-size":11,fill:TEAL});
+var cLine=E("polyline",{fill:"none",stroke:"var(--ink)","stroke-width":2.5},ac),cDot=E("circle",{r:5},ac);
+T(ac,CL,CB+22,"Entry",{"font-size":11});T(ac,CR,CB+22,"Out of the water",{"font-size":11,"text-anchor":"end"});
+var rv=$("hwRear");markers(rv,"hwb");var RW=70,BX0=289;
+E("rect",{x:0,y:RW,width:680,height:130,fill:BL,"fill-opacity":0.13},rv);E("line",{x1:0,x2:680,y1:RW,y2:RW,stroke:BL,"stroke-width":1.5},rv);
+E("path",{d:"M350 40 H510 V70 Q510 108 470 112 H390 Q350 108 350 70 Z",fill:"var(--surface)",stroke:"var(--muted)","stroke-width":1},rv);T(rv,430,32,"Boat",{"text-anchor":"middle"});
+var rShaft=E("line",{stroke:"#A0642A","stroke-width":4,"stroke-linecap":"round"},rv),rG=E("g",{},rv),rBlade=E("rect",{x:-31,y:-48,width:62,height:96,rx:8},rG),rEdge=E("line",{x1:-31,y1:-44,x2:-31,y2:44,stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round"},rG);
+var rWater=E("path",{fill:BL,"fill-opacity":0.55},rv),rDrops=[];for(i=0;i<7;i++)rDrops.push(E("circle",{fill:BL},rv));
+var rMove=E("line",{stroke:"var(--muted)","stroke-width":2,"marker-end":"url(#hwbK)"},rv),rDrag=E("line",{stroke:RED,"stroke-width":4,"marker-end":"url(#hwbR)"},rv),rLab=T(rv,4,194,"",{"text-anchor":"start"});
+var S={e:0.6,v:4,d:0.07,k:0.85,na:18,xa:30,ex:"side",gm:"water"},DRIVE=0.3,OFF=59,SLIP=0.12,BOAT=0.92;
+var ids={e:"hwE",v:"hwV",d:"hwD",k:"hwK",n:"hwN",x:"hwX"},el={};Object.keys(ids).forEach(function(k){el[k]=$(ids[k]);});
+function slipOf(e){return 0.06+0.1*e+1.3*Math.pow(Math.max(0,e-0.6),2);}
+function boatOf(e){return 0.80+0.12*Math.min(e,0.6)/0.6+0.03*Math.max(0,e-0.6)/0.4;}
+function read(){S.e=+el.e.value/100;S.v=+el.v.value/10;S.d=+el.d.value/100;S.k=+el.k.value/100;S.na=+el.n.value;S.xa=+el.x.value;SLIP=slipOf(S.e);BOAT=boatOf(S.e);
+$("hwEO").textContent=Math.round(S.e*100)+"%";
+$("hwEW").textContent=S.e<0.45?"Gentle: the blade holds well, but there is little push behind it.":(S.e<=0.7?"Sweet spot: heavy and quiet. Most of the extra effort still moves the boat.":"All-out: the blade rips back through the water. Most of the extra effort becomes slip.");
+$("hwVO").textContent=S.v.toFixed(1)+" m/s";$("hwDO").textContent=S.d.toFixed(2)+" s";$("hwKO").textContent=Math.round(S.k*100)+"%";$("hwNO").textContent=S.na+"°";$("hwXO").textContent=S.xa+"°";
+var miss=S.v*(1-S.k)*S.d;$("hwMw").textContent=Math.round(miss*100)+" cm";$("hwSl").textContent=Math.round(SLIP*100)+" cm";
+OFF=VD*Math.tan(S.na*Math.PI/180);var vpx=S.v*PX,ea=S.xa*Math.PI/180;DRIVE=Math.max(0.04,(OFF+miss*PX-SLIP*PX+VD*Math.tan(ea))/vpx-S.d);
+var trav=BOAT+SLIP;sbT1.textContent="Boat moved "+BOAT.toFixed(2)+" m";sbT2.textContent="Slipped "+SLIP.toFixed(2)+" m";sbT3.textContent="Blade travel "+trav.toFixed(2)+" m: "+Math.round(SLIP/trav*100)+"% of it is slip";
+$("hwMsg").textContent=S.e>0.7?"Compared with the sweet spot, the blade travels much further relative to the boat, but nearly all of that extra distance is slip, not boat movement.":(S.e<0.45?"The blade barely slips, but with little effort behind it the boat moves less each stroke.":"At the sweet spot, the blade stays close to its anchor and most of the stroke moves the boat.");}
+function wAt(se){var full=S.v*PX,land=S.v*(1-S.k)*PX;if(se<-RAMP)return full;return full+(land-full)*ease((se+RAMP)/RAMP);}
+function xBefore(se){var m=24,sum=0,h=(0-se)/m;for(var j=0;j<m;j++){sum+=wAt(se+(j+0.5)*h)*h;}return X0+sum;}
+function pose(se){var up=S.ex==="up",miss=S.v*(1-S.k)*S.d*PX,nx,ny,phase="air",p=0,r=0,q=0,hi=WL-HALF*2-14,end=S.d+DRIVE,slipPx=SLIP*PX,anchorX=X0-miss;
+if(se<0){nx=xBefore(se);ny=hi+8*ease((se+RAMP)/RAMP);}
+else if(se<S.d){p=se/S.d;nx=X0-miss*p;ny=hi+8+(WL+6-hi-8)*p;phase="entry";}
+else if(se<end){q=(se-S.d)/DRIVE;nx=anchorX+slipPx*ease(q);ny=WL+6;phase="drive";}
+else if(se<end+LIFT){r=(se-end)/LIFT;q=1;nx=anchorX+slipPx+S.v*PX*(up?0.4:0.15)*(se-end);ny=WL+6-(HALF*2+20)*ease(r);phase="exit";}
+else{q=1;nx=anchorX+slipPx+S.v*PX*(up?0.4:0.15)*LIFT-S.v*PX*(se-end-LIFT);ny=hi;phase="air";r=1;}
+var tx=X0+OFF-S.v*PX*se,ty=WL-175,boatX=tx+10,ux=nx-tx,uy=ny-ty,L=Math.sqrt(ux*ux+uy*uy);ux/=L;uy/=L;
+var cx=nx+ux*HALF,cy=ny+uy*HALF,rot=Math.atan2(-ux,uy),tipY=ny+uy*HALF*2,wet=Math.max(0,Math.min(1,(tipY-WL)/(HALF*2)));
+var sliding=phase==="entry"&&miss>8,fx=-uy,fy=ux,share=Math.abs(fx),grip=sliding?S.d:S.d*0.5*(1-Math.max(0,Math.min(1,miss/8)));
+var build=se>grip?ease((se-grip)/0.12):0,loaded=(phase==="entry"&&!sliding)||phase==="drive",Fd=loaded?FMAX*Math.min(1,0.55+0.75*S.e)*wet*build:0,on=Fd>4,ripping=phase==="drive"&&S.e>0.7;
+var col=GR,label="Out of the water";
+if(phase==="air"){}else if(sliding&&wet>0){col=RED;label="Braking: sliding in";}
+else if(phase==="exit"&&wet>0){if(up){col=RED;label="Lifting water: dragging the boat down";}else{label="Slicing out sideways, edge first";}}
+else if(wet>0&&on){if(share>=TH){col=TEAL;label=Math.round(share*100)+"% drives the boat";}else if(fy<0){col=AMB;label="Bouncing: "+Math.round(share*100)+"% forward";}else{col=RED;label="Past the hip: lifting water";}}
+else if(wet>0){col=AMB;label="Burying, not yet loaded";}
+if(ripping&&col===TEAL)label+=", but slipping back through the water";
+return{nx:nx,ny:ny,tx:tx,ty:ty,ux:ux,uy:uy,cx:cx,cy:cy,rot:rot,wet:wet,phase:phase,p:p,q:q,r:r,sliding:sliding,fx:fx,fy:fy,share:share,Fd:Fd,on:on,col:col,label:label,boatX:boatX,miss:miss,end:end,anchorX:anchorX,ripping:ripping};}
+var t=0,play=!reduce;
+function draw(){var cyc=PRE+S.d+DRIVE+LIFT+0.2,s=(t/SLOW)%cyc,se=s-PRE,up=S.ex==="up",P=pose(se),gEnd=P.end+LIFT;
+hull.setAttribute("d","M"+(P.boatX-420)+" "+(WL-44)+" H"+(P.boatX+260)+" V"+(WL-8)+" Q"+(P.boatX+260)+" "+(WL+2)+" "+(P.boatX+240)+" "+(WL+2)+" H"+(P.boatX-400)+" Q"+(P.boatX-422)+" "+WL+" "+(P.boatX-420)+" "+(WL-12)+" Z");
+ghosts.forEach(function(g,i){var gt=i*GSTEP;if(gt>Math.min(se,gEnd)||se<0){g.style.opacity=0;return;}var G=pose(gt);if(G.wet<=0.02){g.style.opacity=0;return;}var shift=S.gm==="boat"?S.v*PX*(se-gt):0;g.setAttribute("transform","translate("+(G.cx-shift).toFixed(1)+" "+G.cy.toFixed(1)+") rotate("+(G.rot*180/Math.PI).toFixed(1)+")");g.setAttribute("fill",G.col);g.style.opacity=1;});
+var held=P.phase==="drive"||P.phase==="exit",ax=P.anchorX;anchorG.style.opacity=se>=S.d?1:0;
+anchorLine.setAttribute("x1",ax);anchorLine.setAttribute("x2",ax);anchorLine.setAttribute("y1",WL+2);anchorLine.setAttribute("y2",266);
+anchorPin.setAttribute("d","M"+(ax-7)+" "+(WL-12)+" L"+(ax+7)+" "+(WL-12)+" L"+ax+" "+WL+" Z");anchorLab.setAttribute("x",ax-10);anchorLab.setAttribute("y",WL-16);anchorLab.setAttribute("text-anchor","end");
+if(P.phase==="drive"){var pux=ax-P.tx,puy=P.ny-P.ty,pl=Math.sqrt(pux*pux+puy*puy);pux/=pl;puy/=pl;perfect.setAttribute("transform","translate("+(ax+pux*HALF).toFixed(1)+" "+(P.ny+puy*HALF).toFixed(1)+") rotate("+(Math.atan2(-pux,puy)*180/Math.PI).toFixed(1)+")");perfect.style.opacity=1;}else perfect.style.opacity=0;
+shaft.setAttribute("x1",P.tx);shaft.setAttribute("y1",P.ty);shaft.setAttribute("x2",P.nx);shaft.setAttribute("y2",P.ny);
+blade.setAttribute("transform","translate("+P.cx.toFixed(1)+" "+P.cy.toFixed(1)+") rotate("+(P.rot*180/Math.PI).toFixed(1)+")");blade.setAttribute("fill",P.col);
+var slipNow=held?(P.nx-ax):0;if(P.phase==="exit")slipNow=SLIP*PX;
+if(held&&slipNow>1){var by=258;brL.setAttribute("d","M"+ax+" "+(by-8)+" V"+by+" H"+(ax+slipNow)+" V"+(by-8));brT.setAttribute("x",ax+slipNow+8);brT.setAttribute("y",by+4);brT.textContent="Slip "+Math.round(slipNow/PX*100)+" cm";brG.style.opacity=1;}else brG.style.opacity=0;
+var air=P.ripping?Math.min(1,(S.e-0.7)/0.25):0;bub.forEach(function(b,i){var qq=((t*1.5+i/10)%1);b.setAttribute("cx",(P.cx+14+i*3+qq*18).toFixed(1));b.setAttribute("cy",(WL+4+qq*(P.cy-WL)).toFixed(1));b.setAttribute("r",(2+i%3).toFixed(1));b.style.opacity=air*(1-qq*0.5);});
+var deg=P.rot*180/Math.PI,R=36,axx=P.nx,ayy=P.ny,show=P.phase!=="air";
+vRef.setAttribute("x1",axx);vRef.setAttribute("y1",ayy);vRef.setAttribute("x2",axx);vRef.setAttribute("y2",ayy-R-12);vRef.style.opacity=show?1:0;
+var ex=axx-P.ux*R,ey=ayy-P.uy*R;arc.setAttribute("d","M"+axx+" "+(ayy-R)+" A"+R+" "+R+" 0 0 "+(deg>0?0:1)+" "+ex.toFixed(1)+" "+ey.toFixed(1));arc.style.opacity=show&&Math.abs(deg)>1?1:0;
+angT.setAttribute("x",(axx+(deg>0?-R-8:R+8)).toFixed(1));angT.setAttribute("y",(ayy-R+4).toFixed(1));angT.setAttribute("text-anchor",deg>0?"end":"start");angT.textContent=show?(Math.abs(deg)<1?"0°":Math.round(Math.abs(deg))+"° "+(deg>0?"fwd":"back")):"";
+trail.setAttribute("d","M"+X0+" "+(WL+4)+" H"+(X0-P.miss*(P.phase==="air"&&se<0?0:(P.phase==="entry"?P.p:1))));trail.style.opacity=P.miss>4?0.8:0;
+var Fb=P.sliding?Math.min(1,P.miss/120+0.25)*P.wet*70:0,backLean=P.fy>0&&P.share<TH,Fe=P.phase==="exit"&&P.wet>0?(up?(backLean?65:35)*P.wet:8*P.wet):0;
+if(Fb>4)arrow(aR,P.cx,P.cy,-P.fx*Fb,-P.fy*Fb,true);else if(Fe>4)arrow(aR,P.cx,P.cy,Fe*0.5,Fe*0.9,true);else arrow(aR,P.cx,P.cy,0,0,false);
+var dx=P.fx*P.Fd,dy=P.fy*P.Fd;arrow(aK,P.cx,P.cy,dx,dy,P.on);arrow(aT,P.cx,P.cy,dx,0,P.on);arrow(aA,P.cx+dx,P.cy,0,dy,P.on&&Math.abs(dy)>4);
+$("hwNow").textContent="Blade right now: "+P.label;
+drops.forEach(function(dr,i){var amt=(P.sliding&&P.wet>0?Math.min(1,P.miss/60):0)+(P.phase==="exit"&&up?0.9:0),kk=i/6,sx=P.nx+P.ux*(WL-P.ny)/Math.max(P.uy,0.2),dir=P.phase==="exit"?1:-1;dr.setAttribute("cx",(sx+dir*(10+kk*50)).toFixed(1));dr.setAttribute("cy",(WL-6-Math.sin(kk*3)*22*(0.5+P.p)).toFixed(1));dr.setAttribute("r",(2+i%3).toFixed(1));dr.style.opacity=Math.min(1,amt);});
+var fq=P.phase==="drive"?ease(P.q):(P.phase==="exit"||(P.phase==="air"&&se>0)?1:0),sc=BW/BMAX,w1=BOAT*sc*fq,w2=SLIP*sc*fq;
+b1.setAttribute("width",Math.max(0,w1).toFixed(1));b2.setAttribute("x",(BX+w1).toFixed(1));b2.setAttribute("width",Math.max(0,w2).toFixed(1));var lo=fq>=1?1:0.3+0.7*fq;sbT1.style.opacity=lo;sbT2.style.opacity=lo;sbT3.style.opacity=lo;
+var pts="";function CX(tt){return CL+tt/gEnd*(CR-CL);}for(var j=0;j<=80;j++){var tt=j/80*gEnd;if(tt>se)break;var Q=pose(tt);pts+=CX(tt).toFixed(1)+","+AY(Math.max(-60,Math.min(60,Q.rot*180/Math.PI))).toFixed(1)+" ";}
+cLine.setAttribute("points",pts);if(se>=0&&se<=gEnd){cDot.setAttribute("cx",CX(se));cDot.setAttribute("cy",AY(Math.max(-60,Math.min(60,deg))));cDot.setAttribute("fill",P.col);cDot.style.opacity=1;}else cDot.style.opacity=0;
+var inWater=P.phase==="drive"||P.phase==="entry",er=P.phase==="exit"?ease(P.r):(P.phase==="air"&&se>0?1:0),phi=up?0:38*er,prr=phi*Math.PI/180,bcx=BX0-(up?0:170*er),bcy=RW+62-150*er;
+if(P.phase==="air"&&se<0){bcx=BX0;bcy=RW+62-150;phi=0;prr=0;}
+rG.setAttribute("transform","translate("+bcx.toFixed(1)+" "+bcy.toFixed(1)+") rotate("+phi.toFixed(1)+")");
+var a1=Math.sin(prr),a2=-Math.cos(prr),sx0=bcx+a1*48,sy0=bcy+a2*48;rShaft.setAttribute("x1",sx0);rShaft.setAttribute("y1",sy0);rShaft.setAttribute("x2",sx0+a1*90);rShaft.setAttribute("y2",sy0+a2*90);
+rBlade.setAttribute("fill",P.phase==="exit"?(up?RED:GR):(inWater?TEAL:GR));rBlade.setAttribute("fill-opacity",P.phase==="air"?0.5:0.9);rEdge.style.opacity=!up&&P.phase==="exit"?1:0;
+var topY=bcy-48;if(up&&P.phase==="exit"&&er>0.05){var mh=24*Math.min(1,er*2)*(S.xa>32?1.3:0.8);rWater.setAttribute("d","M"+(bcx-37)+" "+(topY+2)+" Q"+bcx+" "+(topY-mh)+" "+(bcx+37)+" "+(topY+2)+" Z");rWater.style.opacity=1;}else rWater.style.opacity=0;
+rDrops.forEach(function(dd,i){var qq=((t*1.6+i/7)%1),on2=up&&P.phase==="exit"&&er>0.2;dd.setAttribute("cx",(bcx-25+i*9).toFixed(1));dd.setAttribute("cy",(topY+qq*(RW-topY+20)).toFixed(1));dd.setAttribute("r",(2+i%3).toFixed(1));dd.style.opacity=on2?1-qq*0.5:0;});
+if(P.phase==="exit"){if(up)arrow(rMove,bcx-50,bcy,0,-46,true);else{var e1=-Math.cos(prr),e2=-Math.sin(prr);arrow(rMove,bcx+e1*40,bcy+e2*40,e1*44-10,e2*44-34,true);}}else rMove.style.opacity=0;
+var wetR=Math.max(0,Math.min(1,(bcy+48-RW)/96));if(up&&P.phase==="exit"&&wetR>0.05)arrow(rDrag,bcx,bcy+56,0,36*wetR,true);else rDrag.style.opacity=0;
+rLab.textContent=P.phase==="exit"?(up?"Straight up: the face carries water, dragging the boat down":"Sideways: the blade tilts with the shaft, edge first"):(inWater?"Blade in the water":"Blade out of the water");}
+Object.keys(el).forEach(function(k){el[k].addEventListener("input",function(){if(k==="v"||k==="d"||k==="k")setPre(null);read();t=0;draw();});});
+var Pz={start:[15,15,30],slow:[40,15,30],quick:[40,7,85]},pbs=document.querySelectorAll("#v-water .pick:not(.hw-ex):not(.hw-gm) button");
+function setPre(m){pbs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===m?"true":"false");});}
+pbs.forEach(function(b){b.addEventListener("click",function(){var a=Pz[b.dataset.p];el.v.value=a[0];el.d.value=a[1];el.k.value=a[2];setPre(b.dataset.p);read();t=0;draw();});});
+document.querySelectorAll("#v-water .hw-ex button").forEach(function(b,_,all){b.addEventListener("click",function(){S.ex=b.dataset.e;all.forEach(function(z){z.setAttribute("aria-pressed",z===b?"true":"false");});read();t=0;draw();});});
+document.querySelectorAll("#v-water .hw-gm button").forEach(function(b,_,all){b.addEventListener("click",function(){S.gm=b.dataset.g;all.forEach(function(z){z.setAttribute("aria-pressed",z===b?"true":"false");});draw();});});
+var pb=$("hwPlay");pb.textContent=play?"Pause":"Play";pb.addEventListener("click",function(){play=!play;pb.textContent=play?"Pause":"Play";});
+read();t=(0.16+0.07+0.25)*10;draw();t=0;
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;if(play&&visible("v-water")){t+=d;draw();}requestAnimationFrame(frame);}requestAnimationFrame(frame);
+})();
+
+/* ===== Force chain ===== */
+(function(){
+var M_B=70,M_BOAT=1500,FMAX=400,DRV=0.3,TMAX=0.8,DT=0.0005,N=Math.round(TMAX/DT),WL=200,SLOW=4;
+var sv=$("fcSide");markers(sv,"fca");
+E("rect",{x:0,y:WL,width:680,height:90,fill:BL,"fill-opacity":0.13},sv);E("line",{x1:0,x2:680,y1:WL,y2:WL,stroke:BL,"stroke-width":1.5},sv);
+T(sv,12,18,"← Boat moving left");
+E("path",{d:"M60 150 H640 V196 Q640 212 620 214 H90 Q60 212 60 196 Z",fill:"var(--surface)",stroke:"var(--muted)","stroke-width":1},sv);
+E("rect",{x:392,y:140,width:58,height:12,rx:3,fill:GR,"fill-opacity":0.6},sv);E("rect",{x:284,y:158,width:16,height:44,rx:3,fill:GR,"fill-opacity":0.75},sv);
+T(sv,421,170,"Seat",{"text-anchor":"middle","font-size":12});T(sv,292,228,"Foot brace",{"text-anchor":"middle","font-size":12});
+function zig(x1,y1,x2,y2,n,w){var dx=x2-x1,dy=y2-y1,L=Math.sqrt(dx*dx+dy*dy)||1,ux=dx/L,uy=dy/L,nx=-uy,ny=ux,d="M"+x1+" "+y1;for(var i=1;i<n;i++){var f=i/n,s=(i%2?1:-1)*w;d+=" L"+(x1+dx*f+nx*s).toFixed(1)+" "+(y1+dy*f+ny*s).toFixed(1);}return d+" L"+x2+" "+y2;}
+var L1=E("line",{stroke:"var(--ink)","stroke-width":6,"stroke-linecap":"round"},sv),L2=E("line",{stroke:"var(--ink)","stroke-width":6,"stroke-linecap":"round"},sv);
+var footS=E("path",{fill:"none","stroke-width":3},sv),seatS=E("path",{fill:"none","stroke-width":3},sv),pelvis=E("circle",{r:8,fill:"var(--ink)"},sv);
+var torso=E("line",{stroke:"var(--ink)","stroke-width":7,"stroke-linecap":"round"},sv),coreS=E("path",{fill:"none","stroke-width":3},sv),head=E("circle",{r:14,fill:"var(--ink)"},sv);
+var arm1=E("polyline",{fill:"none",stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},sv),arm2=E("polyline",{fill:"none",stroke:"var(--ink)","stroke-width":4,"stroke-linecap":"round","stroke-linejoin":"round"},sv),shaft=E("line",{stroke:"#A0642A","stroke-width":5,"stroke-linecap":"round"},sv);
+var blade=E("rect",{x:-8,y:-30,width:16,height:60,rx:4,fill:TEAL},sv);
+var fW=E("line",{stroke:"var(--ink)","stroke-width":4,"stroke-dasharray":"7 5","marker-end":"url(#fcaK)"},sv),lW=T(sv,0,0,"Blade pushes water back",{"font-weight":600,fill:"var(--ink)","font-size":12});
+var fB=E("line",{stroke:BL,"stroke-width":5,"marker-end":"url(#fcaB)"},sv),fF=E("line",{stroke:TEAL,"stroke-width":5,"marker-end":"url(#fcaT)"},sv),fS=E("line",{stroke:TEAL,"stroke-width":5,"marker-end":"url(#fcaT)"},sv);
+var lB=T(sv,8,0,"Water pushes the blade",{fill:BL,"font-weight":600}),lF=T(sv,120,162,"",{fill:TEAL,"font-weight":600}),lCore=T(sv,0,0,"Core",{"font-weight":600});
+var S={c:0.9,h:0.8,f:0.9},R={};function lerp(a,b,x){return a+(b-a)*x;}
+function sim(){var kc=lerp(2500,80000,S.c),ks=lerp(800,25000,S.h),kf=lerp(0,50000,S.f),kb=ks+kf,k=1/(1/kc+1/kb),c=2*0.3*Math.sqrt(k*M_B);
+var xb=0,vb=0,xo=0,vo=0,Fb=[],Fc=[],inD=0,tot=0,pkB=0,pkC=0,tB=0,tC=0,maxD=0;
+for(var i=0;i<N;i++){var t=i*DT,fb=t<DRV?FMAX*Math.sin(Math.PI*t/DRV):0,d=xb-xo,fc=k*d+c*(vb-vo);vb+=(fb-fc)/M_B*DT;vo+=fc/M_BOAT*DT;xb+=vb*DT;xo+=vo*DT;
+if(i%10===0){Fb.push(fb);Fc.push(fc);}if(t<DRV)inD+=Math.max(0,fc)*DT;tot+=fb*DT;if(fb>pkB){pkB=fb;tB=t;}if(fc>pkC){pkC=fc;tC=t;}if(Math.abs(d)>maxD)maxD=Math.abs(d);}
+R={Fb:Fb,Fc:Fc,inD:inD/tot,delay:tC-tB,maxD:maxD,kc:kc,kb:kb,share:kf/kb};}
+var ch=$("fcChart"),CL=40,CR=668,CT=12,CB=140,cursor=null;
+function drawChart(){ch.innerHTML="";var n=R.Fb.length,step=DT*10;function X(i){return CL+i/(n-1)*(CR-CL);}function Y(f){return CB-(f/(FMAX*1.25))*(CB-CT);}
+var xd=X(Math.round(DRV/step));E("rect",{x:CL,y:CT,width:xd-CL,height:CB-CT,fill:TEAL,"fill-opacity":0.08},ch);
+T(ch,CL+6,CT+14,"Blade in the water",{fill:TEAL,"font-size":12});T(ch,xd+6,CT+14,"Blade out: push arriving now is too late",{"font-size":12});
+[0,FMAX].forEach(function(f){E("line",{x1:CL,x2:CR,y1:Y(f),y2:Y(f),stroke:"var(--line)","stroke-width":1},ch);});
+function line(arr,col,dash){var d="";arr.forEach(function(v,i){d+=(i?"L":"M")+X(i).toFixed(1)+" "+Y(Math.max(-FMAX*0.25,v)).toFixed(1);});var a={d:d,fill:"none",stroke:col,"stroke-width":2.5};if(dash)a["stroke-dasharray"]="5 4";E("path",a,ch);}
+line(R.Fb,BL,true);line(R.Fc,TEAL,false);
+E("rect",{x:CL,y:CB+20,width:14,height:4,fill:BL},ch);T(ch,CL+20,CB+25,"Blade pull",{"font-size":12});E("rect",{x:CL+110,y:CB+20,width:14,height:4,fill:TEAL},ch);T(ch,CL+130,CB+25,"Push reaching the boat",{"font-size":12});T(ch,CR,CB+25,"0 to "+TMAX.toFixed(2)+" s",{"text-anchor":"end","font-size":12});
+cursor=E("line",{y1:CT,y2:CB,stroke:"var(--muted)","stroke-width":1.5},ch);}
+function upd(){[["c","fcC"],["h","fcH"],["f","fcF"]].forEach(function(p){S[p[0]]=+$(p[1]).value/100;$(p[1]+"O").textContent=Math.round(S[p[0]]*100)+"%";});sim();
+$("fcR1").textContent=Math.min(100,Math.round(R.inD*100))+"%";$("fcR2").textContent=Math.max(0,Math.round(R.delay*1000))+" ms";$("fcR3").textContent=(R.maxD*100).toFixed(1)+" cm";$("fcR4").textContent=Math.round(R.share*100)+"%";
+var weak=[];if(S.c<0.5)weak.push("the core folds");if(S.h<0.4)weak.push("the hips slide on the seat");if(S.f<0.4)weak.push("the foot isn’t pressing the brace");
+$("fcMsg").textContent=weak.length?"Here "+weak.join(", ")+". The body gives way before the boat feels the push, so its peak comes late and part of it arrives after the blade has left the water, when it can’t help and tends to rock the boat instead.":"The chain is locked. The boat feels the push almost as soon as the blade grips, and most of it arrives while the blade is still driving.";drawChart();}
+function col(s){return s>0.65?TEAL:(s>0.35?AMB:RED);}
+var t=0,play=!reduce;
+function ez(z){z=Math.max(0,Math.min(1,z));return (1-Math.cos(Math.PI*z))/2;}
+// a paddler about 170 cm tall at 170 px per metre: thigh 42 cm, shin 48 cm, hip to shoulder 49 cm, upper arm 30 cm, forearm to grip 36 cm
+var K=170,CATCHX=400-0.97*K,EXITX=398,AIRY=165,WATY=240,PL=160,TL=0.49*K,THI=0.42*K,SHI=0.48*K,UA=0.30*K,FA=0.36*K,FOOTX=316,FOOTY=200;
+function ik(sx,sy,hx,hy,a,b,low){var dx=hx-sx,dy=hy-sy,d=Math.min(Math.sqrt(dx*dx+dy*dy),a+b-0.5),th=Math.atan2(dy,dx),c=Math.max(-1,Math.min(1,(a*a+d*d-b*b)/(2*a*d))),A=Math.acos(c);
+var e1=[sx+a*Math.cos(th+A),sy+a*Math.sin(th+A)],e2=[sx+a*Math.cos(th-A),sy+a*Math.sin(th-A)];return (low?(e1[1]>e2[1]):(e1[1]<e2[1]))?e1:e2;}
+function draw(){var n=R.Fb.length,step=DT*10,tt=(t/SLOW)%TMAX,i=Math.min(n-1,Math.floor(tt/step)),fb=R.Fb[i],fc=R.Fc[i],G=420;
+var cs=Math.max(-30,Math.min(30,fc/R.kc*G)),bs=Math.max(-30,Math.min(30,fc/R.kb*G)),hipX=400-bs,hipY=134,footX=FOOTX,footY=FOOTY;
+var kn=ik(hipX,hipY,footX,footY,THI,SHI,false),kneeX=kn[0],kneeY=kn[1];
+// where the blade is in the stroke: drive, lift out, recovery in the air, drop in at the catch
+var u=tt/TMAX,D0=DRV/TMAX,bx,g;
+if(u<D0){bx=CATCHX+(EXITX-CATCHX)*ez(u/D0);g=1;}
+else if(u<D0+0.07){bx=EXITX;g=1-ez((u-D0)/0.07);}
+else if(u<0.9){bx=EXITX+(CATCHX-EXITX)*ez((u-D0-0.07)/(0.9-D0-0.07));g=0;}
+else{bx=CATCHX;g=ez((u-0.9)/0.1);}
+var by=AIRY+(WATY-AIRY)*g,pr=(bx-CATCHX)/(EXITX-CATCHX),aw=(15-35*pr)*Math.PI/180,aa=12*Math.PI/180,a=aa+(aw-aa)*g;
+var thx=bx+PL*Math.sin(a),thy=by-PL*Math.cos(a),bhx=thx+(bx-thx)*0.45,bhy=thy+(by-thy)*0.45;
+var ln=(12+43*(1-pr))*Math.PI/180,shX=hipX-TL*Math.sin(ln)-cs,shY=hipY-TL*Math.cos(ln);
+L1.setAttribute("x1",hipX);L1.setAttribute("y1",hipY);L1.setAttribute("x2",kneeX);L1.setAttribute("y2",kneeY);L2.setAttribute("x1",kneeX);L2.setAttribute("y1",kneeY);L2.setAttribute("x2",footX+6);L2.setAttribute("y2",footY);
+footS.setAttribute("d",zig(footX,footY-14,300,footY-14,5,5));footS.setAttribute("stroke",col(S.f));footS.style.opacity=S.f>0.02?1:0.25;
+seatS.setAttribute("d",zig(hipX+4,hipY+6,hipX+34+bs*0.4,hipY+6,7,5));seatS.setAttribute("stroke",col(S.h));pelvis.setAttribute("cx",hipX);pelvis.setAttribute("cy",hipY);
+torso.setAttribute("x1",hipX);torso.setAttribute("y1",hipY);torso.setAttribute("x2",shX);torso.setAttribute("y2",shY);
+var mx=(hipX+shX)/2,my=(hipY+shY)/2,ox=Math.cos(ln)*16,oy=-Math.sin(ln)*16;
+coreS.setAttribute("d",zig(hipX+ox,hipY+oy,shX+ox,shY+oy,9,6));coreS.setAttribute("stroke",col(S.c));lCore.setAttribute("x",mx+ox+12);lCore.setAttribute("y",my+oy);
+head.setAttribute("cx",shX-18*Math.sin(ln));head.setAttribute("cy",shY-18*Math.cos(ln));
+arm1.setAttribute("points",shX+","+shY+" "+thx.toFixed(1)+","+thy.toFixed(1));arm2.setAttribute("points",shX+","+shY+" "+bhx.toFixed(1)+","+bhy.toFixed(1));
+shaft.setAttribute("x1",thx);shaft.setAttribute("y1",thy);shaft.setAttribute("x2",bx+26*Math.sin(a));shaft.setAttribute("y2",by-26*Math.cos(a));
+blade.setAttribute("transform","translate("+bx.toFixed(1)+" "+by.toFixed(1)+") rotate("+(a*180/Math.PI).toFixed(1)+")");
+blade.setAttribute("fill",g>0.5?TEAL:GR);blade.setAttribute("fill-opacity",(0.5+0.5*g).toFixed(2));
+var Lb=fb/FMAX*110*g;arrow(fB,bx,by,-Lb,0,Lb>4);lB.setAttribute("y",by+30);lB.style.opacity=Lb>4?1:0;
+arrow(fW,bx+10,by+14,Lb,0,Lb>4);lW.setAttribute("x",bx+16);lW.setAttribute("y",by+34);lW.style.opacity=Lb>4?1:0;
+var fp=Math.max(0,fc)*R.share/FMAX*110,sp=Math.max(0,fc)*(1-R.share)/FMAX*110;
+arrow(fF,284,178,-fp,0,fp>4);lF.textContent=fp>4?"Push into the boat":"";arrow(fS,392,146,-sp,0,sp>4);
+if(cursor){var X=CL+i/(n-1)*(CR-CL);cursor.setAttribute("x1",X);cursor.setAttribute("x2",X);}}
+function setRate(){var r=+$("fcRate").value;$("fcRateO").textContent=r+" per minute";TMAX=60/r;DRV=TMAX*0.375;N=Math.round(TMAX/DT);SLOW=$("fcSlow").checked?4:1;upd();}
+$("fcRate").addEventListener("input",setRate);$("fcSlow").addEventListener("change",setRate);
+["fcC","fcH","fcF"].forEach(function(id){$(id).addEventListener("input",function(){setPre(null);upd();draw();});});
+var P={lock:[90,80,90],core:[20,80,90],foot:[90,80,0],loose:[20,20,0]},pbs=document.querySelectorAll("#v-chain .pick button");
+function setPre(m){pbs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.p===m?"true":"false");});}
+pbs.forEach(function(b){b.addEventListener("click",function(){var a=P[b.dataset.p];$("fcC").value=a[0];$("fcH").value=a[1];$("fcF").value=a[2];setPre(b.dataset.p);upd();t=0;draw();});});
+var pb=$("fcPlay");pb.textContent=play?"Pause":"Play";pb.addEventListener("click",function(){play=!play;pb.textContent=play?"Pause":"Play";});
+setRate();t=0.15*SLOW;draw();t=0;
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;if(play&&visible("v-chain")){t+=d;draw();}requestAnimationFrame(frame);}requestAnimationFrame(frame);
+})();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// two-level navigation: three layers as main tabs, with sub-tabs inside Stroke and Crew timing
+var groups={stroke:{label:"Layer 1 of 3: Stroke",items:[["physics","Physics"],["stroke","Stroke phases"],["blade","Blade path"],["water","Holding water"],["chain","Force chain"],["rotation","Rotation"]]},
+crew:{label:"Layer 2 of 3: Crew timing",items:[["sync","Timing"],["pairs","Strong and weaker"]]}};
+var main={overview:"overview",race:"race",evidence:"evidence"};
+Object.keys(groups).forEach(function(g){groups[g].items.forEach(function(it){main[it[0]]=g;});});
+var sub=document.getElementById("subtabs"),subLabel=document.getElementById("subLabel"),subLinks=document.getElementById("subLinks");
+function sync(){var h=(location.hash||"").replace("#","");if(!main[h])h="overview";var g=main[h];
+document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.dataset.group===g){a.setAttribute("aria-current","page");}else a.removeAttribute("aria-current");});
+if(groups[g]){sub.hidden=false;subLabel.textContent=groups[g].label;subLinks.innerHTML="";groups[g].items.forEach(function(it){var a=document.createElement("a");a.href="#"+it[0];a.textContent=it[1];if(it[0]===h)a.setAttribute("aria-current","page");subLinks.appendChild(a);});
+var cur=subLinks.querySelector('[aria-current="page"]');if(cur)cur.scrollIntoView({block:"nearest",inline:"nearest"});}else{sub.hidden=true;}}
+window.addEventListener("hashchange",sync);sync();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var NS="http://www.w3.org/2000/svg";
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function $(id){return document.getElementById(id);}
+var sv=$("spSide");if(!sv)return;
+var TEAL="#1D9E75",AMB="#BA7517",GR="#888780",BL="#378ADD",PUR="#7F77DD";
+var SC=100,HX=272,HY=106,SEAT=0.42,FY=HY+SEAT*SC,WL=158,BC=190,PL=105,HALF=24,LEAN=40*Math.PI/180;
+var B={arm:0.66,tor:0.49,thi:0.42,shi:0.48,sw:0.39,rot:40},G={},CATCH,TP;
+(function body(){var a=15*Math.PI/180,lim=(B.shi*0.98-SEAT)/B.thi;if(Math.sin(a)>lim)a=Math.asin(Math.max(-0.5,lim));var kh=B.thi*Math.sin(a),km=B.thi*Math.cos(a),drop=SEAT+kh,sh=Math.sqrt(Math.max(0,B.shi*B.shi-drop*drop));G.knee=km;G.kneeY=HY-kh*SC;G.foot=km+sh;G.reach=B.tor*Math.sin(LEAN)+0.8*B.arm+(B.sw/2)*Math.sin(B.rot*Math.PI/180);})();
+CATCH=G.reach;TP=CATCH/2;
+function px(m){return HX-m*SC;}
+function lbl(x,y,s,o){var e=E("text",Object.assign({x:x,y:y,"font-size":11,fill:"var(--muted)","font-family":"Barlow,sans-serif","text-anchor":"middle"},o||{}),sv);e.textContent=s;return e;}
+E("rect",{x:0,y:WL,width:360,height:87,fill:BL,"fill-opacity":0.14},sv);
+E("line",{x1:0,x2:360,y1:WL,y2:WL,stroke:BL,"stroke-width":1.5},sv);
+E("path",{d:"M8 116 L352 116 L338 172 L22 172 Z",fill:"var(--surface)","fill-opacity":0.7,stroke:"var(--line)","stroke-width":1.5},sv);
+E("line",{x1:22,x2:352,y1:FY,y2:FY,stroke:"var(--muted)","stroke-width":1},sv);
+lbl(12,16,"Bow, boat moving left",{"text-anchor":"start"});
+E("rect",{x:HX-8,y:HY+2,width:30,height:FY-HY-2,fill:GR,"fill-opacity":0.35},sv);
+[[G.foot,"Foot",236],[G.knee,"Knee",224],[0,"Hip",236]].forEach(function(g){var x=px(g[0]);E("line",{x1:x,x2:x,y1:116,y2:g[2]-12,stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 3"},sv);lbl(x,g[2],g[1]);});
+E("polyline",{points:HX+","+HY+" "+px(G.knee)+","+G.kneeY+" "+px(G.foot)+","+FY,fill:"none",stroke:"var(--ink)","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"},sv);
+var torso=E("line",{stroke:"var(--ink)","stroke-width":6,"stroke-linecap":"round"},sv),head=E("circle",{r:8,fill:"var(--ink)"},sv);
+var armT=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv),armB=E("line",{stroke:"var(--ink)","stroke-width":3,"stroke-linecap":"round"},sv);
+var shaft=E("line",{stroke:"#A0642A","stroke-width":5,"stroke-linecap":"round"},sv),blade=E("polygon",{stroke:"#A0642A","stroke-width":1.5},sv);
+var tag=E("text",{"font-size":13,"font-weight":600,fill:"var(--ink)","font-family":"Barlow,sans-serif"},sv);
+var PH=[[0,0.14],[0.14,0.26],[0.26,0.6],[0.6,0.7],[0.7,1]];
+var NAMES=["Set-up","Catch","Drive","Exit","Recovery"],COL=[GR,AMB,TEAL,PUR,GR];
+var CAP=["Tall and long: hinge forward from the hips, outside leg braced, blade ready above the water ahead of the foot.",
+"Spear, then squeeze: the blade goes in steeply at the front and is fully buried before pressure comes on.",
+"Legs and back: push through the legs and unwind the trunk, keeping the shaft close to vertical as the boat moves past the blade.",
+"Out at the hip: pressure comes off and the blade slides out sideways, edge first, without lifting water.",
+"Quick hands, quiet body: the blade travels forward relaxed while the boat runs. Don’t throw your weight forward."];
+function ease(z){z=Math.max(0,Math.min(1,z));return (1-Math.cos(Math.PI*z))/2;}
+var AIR=WL-24,EX=-0.04;
+function topHand(sx,sy,bx,by,R1,R2){var dx=bx-sx,dy=by-sy,d=Math.sqrt(dx*dx+dy*dy);if(d>R1+R2||d<Math.abs(R1-R2)||d===0)return null;
+var a=(R1*R1-R2*R2+d*d)/(2*d),h=Math.sqrt(Math.max(0,R1*R1-a*a)),mx=sx+a*dx/d,my=sy+a*dy/d,p1=[mx+h*dy/d,my-h*dx/d],p2=[mx-h*dy/d,my+h*dx/d];return p1[1]<p2[1]?p1:p2;}
+function pose(u){var i=0;while(i<4&&u>=PH[i][1])i++;var f=(u-PH[i][0])/(PH[i][1]-PH[i][0]),m,by,inW=false;
+if(i===0){m=CATCH;by=AIR;}
+else if(i===1){m=CATCH;by=AIR+(BC-AIR)*ease(f);inW=f>0.3;}
+else if(i===2){m=CATCH-(CATCH-EX)*ease(f);by=BC;inW=true;}
+else if(i===3){m=EX;by=BC-(BC-AIR)*ease(f);inW=f<0.7;}
+else{m=EX+(CATCH-EX)*ease(f);by=AIR-10*Math.sin(Math.PI*f);}
+var bx=px(m),tx,ty;
+// drive pose of the top hand, and its recovery pose in front of the face; blend between them at the catch and exit
+// in the water the paddle angle sets the top hand: leaning forward at the catch, vertical mid-drive, leaning back at the exit;
+// out of the water the top hand is held up and forward, above the head, at full arm's length
+var lnA=Math.max(12*Math.PI/180,(55*Math.PI/180)*Math.max(0,Math.min(1,m/G.reach))),sxA=HX-B.tor*SC*Math.sin(lnA),syA=HY-B.tor*SC*Math.cos(lnA),ARM=B.arm*SC*0.92;
+var pr=Math.max(0,Math.min(1,(CATCH-m)/(CATCH-EX))),a=(15-35*pr)*Math.PI/180,wx=bx+PL*Math.sin(a),wy=BC-PL*Math.cos(a);
+var ax=sxA-ARM*Math.cos(55*Math.PI/180),ay=syA-ARM*Math.sin(55*Math.PI/180);
+var wg=i===2?1:(i===1?ease(f):(i===3?1-ease(f):0));
+var dX=bx-ax,dY=AIR-ay,dL=Math.sqrt(dX*dX+dY*dY)||1,abx=ax+dX/dL*PL,aby=Math.min(WL-8,ay+dY/dL*PL);
+tx=ax+(wx-ax)*wg;ty=ay+(wy-ay)*wg;bx=abx+(bx-abx)*wg;by=aby+(BC-aby)*wg;
+return{i:i,m:m,bx:bx,by:by,tx:tx,ty:ty,inW:inW};}
+function draw(u){var P=pose(u),ux=(P.tx-P.bx),uy=(P.ty-P.by),L=Math.sqrt(ux*ux+uy*uy);ux/=L;uy/=L;
+shaft.setAttribute("x1",P.tx);shaft.setAttribute("y1",P.ty);shaft.setAttribute("x2",P.bx+ux*HALF);shaft.setAttribute("y2",P.by+uy*HALF);
+var nx=-uy,ny=ux,w=6,x1=P.bx+ux*HALF,y1=P.by+uy*HALF,x2=P.bx-ux*HALF,y2=P.by-uy*HALF;
+blade.setAttribute("points",[x1+nx*w,y1+ny*w,x2+nx*w,y2+ny*w,x2-nx*w,y2-ny*w,x1-nx*w,y1-ny*w].map(function(v){return v.toFixed(1);}).join(" "));
+blade.setAttribute("fill",COL[P.i]);
+var bhx=P.tx+(P.bx-P.tx)*0.45,bhy=P.ty+(P.by-P.ty)*0.45;
+var ln=Math.max(12*Math.PI/180,(55*Math.PI/180)*Math.max(0,Math.min(1,P.m/G.reach)));
+var shx=HX-B.tor*SC*Math.sin(ln),shy=HY-B.tor*SC*Math.cos(ln);
+torso.setAttribute("x1",HX);torso.setAttribute("y1",HY);torso.setAttribute("x2",shx);torso.setAttribute("y2",shy);
+head.setAttribute("cx",shx-13*Math.sin(ln));head.setAttribute("cy",shy-13*Math.cos(ln));
+armT.setAttribute("x1",shx);armT.setAttribute("y1",shy);armT.setAttribute("x2",P.tx);armT.setAttribute("y2",P.ty);
+armB.setAttribute("x1",shx);armB.setAttribute("y1",shy);armB.setAttribute("x2",bhx);armB.setAttribute("y2",bhy);
+
+if(P.i!==cur){cur=P.i;setActive(cur);}}
+var cur=-1,btns=document.querySelectorAll("#v-stroke .phasebar button");
+function setActive(i){btns.forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.i===i?"true":"false");});$("spCap").textContent=NAMES[i]+": "+CAP[i];
+document.querySelectorAll("#strokeSteps .step").forEach(function(s,j){s.classList.toggle("active",j===i);});}
+var CYC=4.2,t=0,play=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function spSet(){var r=+$("spRate").value,slow=$("spSlow").checked?4:1,old=CYC;$("spRateO").textContent=r+" per minute";CYC=60/r*slow;t=t/old*CYC;}
+$("spRate").addEventListener("input",spSet);$("spSlow").addEventListener("change",spSet);spSet();
+var pb=$("spPlay");function icon(){pb.textContent=play?"Pause":"Play";}
+pb.addEventListener("click",function(){play=!play;icon();});icon();
+btns.forEach(function(b){b.addEventListener("click",function(){var i=+b.dataset.i;var mid=i===2?0.4:(PH[i][0]+PH[i][1])/2;if(i===1)mid=PH[1][1]-0.01;if(i===3)mid=PH[3][0]+0.04;t=mid*CYC;play=false;icon();draw(mid);});});
+draw(0.4);t=0.4*CYC;
+var last=null;function frame(ts){if(last===null)last=ts;var d=Math.min(0.05,(ts-last)/1000);last=ts;var on=$("v-stroke").classList.contains("on");if(play&&on){t+=d;draw((t%CYC)/CYC);}requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var ids=["powerChart","bladeSvg","spSide","bpSide","hwSide","fcSide","rtTop","prSide","syncBoat","rpChart"];
+ids.forEach(function(id){var e=document.getElementById(id);if(!e)return;
+  // keep the picture and its pause button together, pinned under the tabs
+  var panel=e.closest(".panel"),btn=panel?panel.querySelector('button.playbtn[id$="Play"]'):null,w=document.createElement("div");
+  w.className="stickyviz";e.parentNode.insertBefore(w,e);w.appendChild(e);var comp={rtTop:"rtSide"}[id];if(comp&&document.getElementById(comp)){w.appendChild(document.getElementById(comp));w.classList.add("two");}
+  var row=document.createElement("div");row.className="vizbtns";w.appendChild(row);
+  if(btn){btn.classList.add("vizplay");row.appendChild(btn);}
+  var big=document.createElement("button");big.type="button";big.className="playbtn vizbig";big.textContent="Enlarge";
+  big.addEventListener("click",function(){var on=!w.classList.contains("max");document.querySelectorAll(".stickyviz.max").forEach(function(x){x.classList.remove("max");var bb=x.querySelector(".vizbig");if(bb)bb.textContent="Enlarge";});
+    if(on){w.classList.add("max");big.textContent="Close";}document.body.classList.toggle("vizopen",on);});
+  row.appendChild(big);});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){var m=document.querySelector(".stickyviz.max");if(m)m.querySelector(".vizbig").click();}});
+window.addEventListener("hashchange",function(){var m=document.querySelector(".stickyviz.max");if(m)m.querySelector(".vizbig").click();});
+var h=document.querySelector("header.top");
+function set(){if(h)document.documentElement.style.setProperty("--hdr",(h.getBoundingClientRect().height+parseFloat(getComputedStyle(document.documentElement).paddingTop||0))+"px");}
+window.addEventListener("resize",set);window.addEventListener("hashchange",function(){setTimeout(set,0);});
+if(window.ResizeObserver&&h)new ResizeObserver(set).observe(h);
+set();
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Freeze-frame toolbar: pause or play every simulation, and save the current picture as a PNG.
+var PAUSE="Pause",PLAY="Play";
+var bar=document.createElement("div");bar.className="freezebar";
+bar.innerHTML='<button type="button" id="fzPause">Pause all</button><button type="button" id="fzSnap">Save picture</button><span id="fzMsg" role="status"></span>';
+document.body.appendChild(bar);
+var bP=document.getElementById("fzPause"),bS=document.getElementById("fzSnap"),msg=document.getElementById("fzMsg"),paused=false;
+function setAll(pause){document.querySelectorAll(".playbtn").forEach(function(b){var t=b.textContent.trim();if(pause&&t===PAUSE)b.click();if(!pause&&t===PLAY)b.click();});}
+bP.addEventListener("click",function(){paused=!paused;setAll(paused);bP.textContent=paused?"Play all":"Pause all";});
+var dl=null;
+if(window.claude&&typeof window.claude.use==="function"){window.claude.use("downloads").then(function(d){dl=d;}).catch(function(){dl=null;});}
+var PROPS=["fill","stroke","stroke-width","stroke-opacity","fill-opacity","opacity","stroke-dasharray","stroke-linecap","stroke-linejoin","font-size","font-family","font-weight","text-anchor","display","visibility"];
+function inline(src,dst){var cs=getComputedStyle(src),st="";PROPS.forEach(function(p){var v=cs.getPropertyValue(p);if(v)st+=p+":"+v+";";});dst.setAttribute("style",st);for(var i=0;i<src.children.length;i++)inline(src.children[i],dst.children[i]);}
+function current(){var sec=document.querySelector("section.view.on");if(!sec)return null;return {sec:sec,svg:sec.querySelector(".stickyviz > svg")||sec.querySelector(".panel svg")||sec.querySelector("svg")};}
+function say(t){msg.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){msg.textContent="";},4000);}
+bS.addEventListener("click",function(){
+  var c=current();if(!c||!c.svg){say("No picture on this tab");return;}
+  if(!paused){paused=true;setAll(true);bP.textContent="Play all";}
+  var svg=c.svg,vb=(svg.getAttribute("viewBox")||"0 0 "+svg.clientWidth+" "+svg.clientHeight).split(/\s+/).map(Number),W=vb[2]*3,H=vb[3]*3;
+  var clone=svg.cloneNode(true);inline(svg,clone);
+  clone.setAttribute("xmlns","http://www.w3.org/2000/svg");clone.setAttribute("width",W);clone.setAttribute("height",H);clone.removeAttribute("class");
+  var bg=getComputedStyle(document.body).backgroundColor||"#ffffff";
+  var r=document.createElementNS("http://www.w3.org/2000/svg","rect");r.setAttribute("x",vb[0]);r.setAttribute("y",vb[1]);r.setAttribute("width",vb[2]);r.setAttribute("height",vb[3]);r.setAttribute("style","fill:"+bg);clone.insertBefore(r,clone.firstChild);
+  var data="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(new XMLSerializer().serializeToString(clone));
+  var img=new Image();
+  img.onload=function(){var cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.getContext("2d").drawImage(img,0,0,W,H);
+    cv.toBlob(function(blob){if(!blob){say("Couldn’t create the picture");return;}
+      var name="dragon-boat-"+(c.sec.dataset.view||"picture")+".png";
+      if(dl){dl.save({filename:name,data:blob}).then(function(){say("Saved");}).catch(function(e){say(e&&e.code==="declined"?"Not saved":"Saving isn’t available here; use a screenshot instead");});}
+      else{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);say("Saved");}
+    },"image/png");};
+  img.onerror=function(){say("Couldn’t create the picture");};
+  img.src=data;
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// One tap sets the Holding water simulation to the target technique.
+var b=document.getElementById("hwIdeal");if(!b)return;
+function setv(id,v){var e=document.getElementById(id);if(!e)return;e.value=v;e.dispatchEvent(new Event("input"));}
+function tap(sel){var e=document.querySelector(sel);if(e&&e.getAttribute("aria-pressed")!=="true")e.click();}
+b.addEventListener("click",function(){
+  tap('#v-water .pick button[data-p="quick"]');
+  tap('#v-water .hw-ex button[data-e="side"]');
+  tap('#v-water .hw-gm button[data-g="water"]');
+  setv("hwE",60);setv("hwN",18);setv("hwX",30);
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+// Race plan simulator: stroke rates, transition and crew reserve over the race.
+var NS="http://www.w3.org/2000/svg";
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function $(id){return document.getElementById(id);}
+function T(p,x,y,s,o){var e=E("text",Object.assign({x:x,y:y,"font-size":12,fill:"var(--muted)","font-family":"Barlow,sans-serif"},o||{}),p);e.textContent=s;return e;}
+var TEAL="#1D9E75",AMB="#BA7517",RED="#E24B4A";
+var S={d:200},pins=[];
+function read(){S.v75=+$("rpV").value/10;S.endur=+$("rpEnd").value;S.sr=+$("rpSR").value;S.ss=+$("rpSS").value;S.tr=+$("rpTR").value;S.rr=+$("rpRR").value;S.fd=+$("rpFD").value;S.fl=+$("rpFL").value;
+$("rpVO").textContent=S.v75.toFixed(1)+" m/s";$("rpEndO").textContent=S.endur+" s";$("rpSRO").textContent=S.sr+" per minute";$("rpSSO").textContent=S.ss;$("rpTRO").textContent=S.tr===0?"instant":S.tr+" strokes";$("rpRRO").textContent=S.rr+" per minute";$("rpFDO").textContent=S.fd+" m";$("rpFLO").textContent="+"+S.fl;}
+function sim(o,keep){
+  var CP=0.73,Wmax=(1-CP)*o.endur,W=Wmax,dt=0.02,t=0,x=0,v=0,strokes=0,fadeAt=null,tr=[],D=0,lastR=null,lastS=0,marks={},k=0;
+  function dps(r){return (o.v75*60/75)*(1-0.006*(r-75));}
+  while(x<o.d&&t<600){
+    var r,ph;
+    if(strokes<3){r=o.sr*0.7;ph="start";}
+    else if(strokes<3+o.ss){r=o.sr;ph="start";}
+    else if(strokes<3+o.ss+o.tr){var f=(strokes-3-o.ss)/Math.max(1,o.tr);r=o.sr+(o.rr-o.sr)*f;ph="trans";}
+    else{r=o.rr;ph="body";}
+    if(o.d-x<=o.fd){r=o.rr+o.fl;ph="finish";}
+    if(marks[ph]===undefined)marks[ph]=x;
+    if(lastR===null)lastR=r;
+    if(Math.floor(strokes)>lastS){D+=Math.pow(r-lastR,2)*0.001;lastR=r;lastS=Math.floor(strokes);}
+    D*=Math.exp(-dt/1.5);
+    var vt0=dps(r)*r/60,vt=vt0*(1-Math.min(0.3,D)),P=Math.pow(vt0/o.v75,3);
+    if(W<=0&&P>CP){vt=Math.min(vt,o.v75*Math.cbrt(CP));P=CP;if(fadeAt===null)fadeAt=x;}
+    W=Math.min(Wmax,W-(P-CP)*dt);
+    var tau=vt>v?1.6:3;v+=(vt-v)*dt/tau;x+=v*dt;t+=dt;strokes+=r/60*dt;
+    if(keep&&(k++%5===0))tr.push([x,v,r,Math.max(0,W/Wmax)]);
+  }
+  return {time:t,fadeAt:fadeAt,trace:tr,marks:marks};
+}
+function opts(){return {d:S.d,v75:S.v75,endur:S.endur,sr:S.sr,ss:S.ss,tr:S.tr,rr:S.rr,fd:Math.min(S.fd,S.d*0.5),fl:S.fl};}
+function fmt(t){var m=Math.floor(t/60),s=t-m*60;return m>0?m+":"+(s<10?"0":"")+s.toFixed(1):s.toFixed(1)+" s";}
+function draw(){read();var R=sim(opts(),true),svg=$("rpChart");svg.innerHTML="";
+  var L=40,Rr=640,Tp=14,B=220,D=S.d;function X(x){return L+x/D*(Rr-L);}
+  var ph=[["start","Start","#E24B4A"],["trans","Transition","#BA7517"],["body","Body","#1D9E75"],["finish","Finish","#378ADD"]],keys=[];
+  ph.forEach(function(p){if(R.marks[p[0]]!==undefined)keys.push(p);});
+  keys.forEach(function(p,i){var x0=X(R.marks[p[0]]),x1=i<keys.length-1?X(R.marks[keys[i+1][0]]):X(D);if(x1-x0<1)return;E("rect",{x:x0,y:Tp,width:x1-x0,height:B-Tp,fill:p[2],"fill-opacity":0.08},svg);if(x1-x0>70)T(svg,(x0+x1)/2,Tp+12,p[1],{"text-anchor":"middle",fill:p[2],"font-weight":600});});
+  function Yv(v){return B-v/6*(B-Tp-20);}function Yr(r){return B-(r-40)/70*(B-Tp-20);}function Yw(w){return B-w*(B-Tp-20);}
+  [0,2,4,6].forEach(function(v){E("line",{x1:L,x2:Rr,y1:Yv(v),y2:Yv(v),stroke:"var(--line)","stroke-width":1},svg);T(svg,L-6,Yv(v)+4,v+"",{"text-anchor":"end"});});
+  [50,70,90,110].forEach(function(r){T(svg,Rr+6,Yr(r)+4,r+"",{"text-anchor":"start"});});
+  T(svg,L-6,Tp+30,"m/s",{"text-anchor":"end"});T(svg,Rr+6,Tp+30,"/min",{"text-anchor":"start"});
+  var step=D<=250?50:100;for(var d=0;d<=D;d+=step){T(svg,X(d),B+16,d+" m",{"text-anchor":"middle"});}
+  function path(fy,i){return R.trace.map(function(p,j){return (j?"L":"M")+X(p[0]).toFixed(1)+" "+fy(p[i]).toFixed(1);}).join("");}
+  E("path",{d:path(Yw,3),fill:"none",stroke:AMB,"stroke-width":2.5,"stroke-dasharray":"6 4"},svg);
+  E("path",{d:path(Yr,2),fill:"none",stroke:"var(--ink)","stroke-width":2},svg);
+  E("path",{d:path(Yv,1),fill:"none",stroke:TEAL,"stroke-width":3.5},svg);
+  if(R.fadeAt!==null){var fx=X(R.fadeAt);E("line",{x1:fx,x2:fx,y1:Tp+18,y2:B,stroke:RED,"stroke-width":2,"stroke-dasharray":"3 3"},svg);T(svg,fx-4,B-6,"Reserve runs out",{"text-anchor":"end",fill:RED,"font-weight":600});}
+  [["Boat speed",TEAL,0],["Stroke rate","var(--ink)",0],["Crew reserve",AMB,1]].forEach(function(l,i){var x=L+i*150;E("line",{x1:x,x2:x+18,y1:B+34,y2:B+34,stroke:l[1],"stroke-width":3,"stroke-dasharray":l[2]?"6 4":"none"},svg);T(svg,x+24,B+38,l[0]);});
+  $("rpTime").textContent=fmt(R.time);
+  if(R.fadeAt===null){$("rpFade").textContent="Lasts";$("rpFadeL").textContent="crew reserve lasts to the line";}
+  else{$("rpFade").textContent=Math.round(R.fadeAt)+" m";$("rpFadeL").textContent="crew runs out of reserve, then fades";}
+  $("rpMsg").textContent=R.fadeAt===null?"The crew finishes with reserve left. A higher race rate or a longer start may be faster; try “Find the best”.":(R.fadeAt>S.d-0.15*S.d?"The reserve runs out just before the line: close to the limit, which is usually where the fastest plans sit.":"The reserve runs out well before the line, so the crew fades. A lower race rate or a shorter start should be faster.");
+  return R;}
+function best(){read();var b=null,o=opts();
+  for(var rr=55;rr<=95;rr++)for(var t=0;t<=30;t+=2){o.rr=rr;o.tr=t;var r=sim(o,false);if(!b||r.time<b.t)b={t:r.time,rr:rr,tr:t};}
+  $("rpRR").value=b.rr;$("rpTR").value=b.tr;draw();$("rpBestNote").textContent="Best in the model for these settings: race rate "+b.rr+" per minute, "+(b.tr===0?"an instant switch":b.tr+" transition strokes")+", "+fmt(b.t)+". Test it against your current plan on the water.";}
+function pin(){var R=sim(opts(),false);pins.push({n:pins.length+1,d:S.d,sr:S.sr+" × "+S.ss,tr:S.tr,rr:S.rr,fin:"+"+S.fl+" for "+Math.min(S.fd,S.d*0.5)+" m",t:R.time});if(pins.length>6)pins.shift();
+  var tb=document.querySelector("#rpTable tbody");tb.innerHTML="";var bestT=Math.min.apply(null,pins.map(function(p){return p.t;}));
+  pins.forEach(function(p){var tr=document.createElement("tr");[p.n+" ("+p.d+" m)",p.sr,p.tr+" strokes",p.rr,p.fin,fmt(p.t)].forEach(function(c,i){var td=document.createElement("td");td.textContent=c;if(i===5&&p.t===bestT)td.style.fontWeight="700";tr.appendChild(td);});tb.appendChild(tr);});}
+["rpV","rpEnd","rpSR","rpSS","rpTR","rpRR","rpFD","rpFL"].forEach(function(id){$(id).addEventListener("input",function(){$("rpBestNote").textContent="";draw();});});
+var db=document.querySelectorAll("#v-race .pick button");
+db.forEach(function(b){b.addEventListener("click",function(){S.d=+b.dataset.d;db.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});$("rpFD").value=S.d>=500?100:50;$("rpBestNote").textContent="";draw();});});
+$("rpBest").addEventListener("click",best);$("rpPin").addEventListener("click",pin);
+draw();
+})();
+</script>
+</body>
+</html>
