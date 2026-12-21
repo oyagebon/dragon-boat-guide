@@ -1,2 +1,2 @@
 # dragon-boat-guide
-Dragon boat sprint guide (English and Japanese)
+Paddling guide (English and Japanese)
